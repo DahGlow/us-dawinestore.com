@@ -1,3 +1,4 @@
+import { secrets } from "base44:runtime";
 import { adminGraphql } from "@/lib/shopify.server";
 
 const FIRECRAWL_BASE = "https://api.firecrawl.dev/v2";

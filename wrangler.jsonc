@@ -5,6 +5,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "main": "@tanstack/react-start/server-entry",
   "vars": {
+    "SHOPIFY_SHOP_DOMAIN": "sxudsj-uf.myshopify.com",
 		"VITE_BASE44_APP_ID": "6b17ac195ece7e95a3d2bf6b",
 		"VITE_BASE44_APP_BASE_URL": "https://dawine-style-hub.base44.app"
 	},

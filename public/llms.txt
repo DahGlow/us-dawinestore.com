@@ -1,0 +1,39 @@
+# DawineStore
+
+> DawineStore has 33 pages for account details, addresses, gift cards, alerts, and settings, plus subscriber tools and help for shoppers.
+
+## Pages
+
+- [Home](https://www.dawinestore.com/): Main page
+- [Account](https://www.dawinestore.com/account): Account page
+- [Account Addresses](https://www.dawinestore.com/account/addresses): Account Addresses page
+- [Account Gift Cards](https://www.dawinestore.com/account/gift-cards): Account Gift Cards page
+- [Account Help](https://www.dawinestore.com/account/help): Account Help page
+- [Account Info](https://www.dawinestore.com/account/info): Account Info page
+- [Account Notifications](https://www.dawinestore.com/account/notifications): Account Notifications page
+- [Account Notify](https://www.dawinestore.com/account/notify): Account Notify page
+- [Account Orders](https://www.dawinestore.com/account/orders): Account Orders page
+- [Admin](https://www.dawinestore.com/admin): Admin page
+- [Admin Files](https://www.dawinestore.com/admin/files): Admin Files page
+- [Admin Import](https://www.dawinestore.com/admin/import): Admin Import page
+- [Admin Import Bulk](https://www.dawinestore.com/admin/import/bulk): Admin Import Bulk page
+- [Admin Import Collection](https://www.dawinestore.com/admin/import/collection): Admin Import Collection page
+- [Admin Import Store](https://www.dawinestore.com/admin/import/store): Admin Import Store page
+- [Admin Orders](https://www.dawinestore.com/admin/orders): Admin Orders page
+- [Admin Products](https://www.dawinestore.com/admin/products): Admin Products page
+- [Admin Security](https://www.dawinestore.com/admin/security): Admin Security page
+- [Admin Shopify](https://www.dawinestore.com/admin/shopify): Admin Shopify page
+- [Admin Shopify Access](https://www.dawinestore.com/admin/shopify-access): Admin Shopify Access page
+- [Brands](https://www.dawinestore.com/brands): Brands page
+- [Cart](https://www.dawinestore.com/cart): Cart page
+- [Forgot Password](https://www.dawinestore.com/forgot-password): Forgot Password page
+- [Login](https://www.dawinestore.com/login): Login page
+- [Mfa](https://www.dawinestore.com/mfa): Mfa page
+- [Register](https://www.dawinestore.com/register): Register page
+- [Reset Password](https://www.dawinestore.com/reset-password): Reset Password page
+- [Shop](https://www.dawinestore.com/shop): Shop page
+- [Super Deals](https://www.dawinestore.com/super-deals): Super Deals page
+- [Support](https://www.dawinestore.com/support): Support page
+- [Support Faq](https://www.dawinestore.com/support/faq): Support Faq page
+- [Support Records](https://www.dawinestore.com/support/records): Support Records page
+- [Wishlist](https://www.dawinestore.com/wishlist): Wishlist page

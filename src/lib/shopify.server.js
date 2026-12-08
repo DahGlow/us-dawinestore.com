@@ -1,14 +1,19 @@
 import { secrets } from "base44:runtime";
 import { getRequest } from "@tanstack/react-start/server";
+import { env } from "cloudflare:workers";
 
 const API_VERSION = "2026-07";
 
+function shopDomain() {
+  return env.SHOPIFY_SHOP_DOMAIN || secrets.get("SHOPIFY_SHOP_DOMAIN");
+}
+
 export function shopifyConfigured() {
-  return Boolean(secrets.get("SHOPIFY_SHOP_DOMAIN") && secrets.get("SHOPIFY_STOREFRONT_TOKEN"));
+  return Boolean(shopDomain() && secrets.get("SHOPIFY_STOREFRONT_TOKEN"));
 }
 
 export async function storefront(query, variables = {}) {
-  const domain = secrets.get("SHOPIFY_SHOP_DOMAIN");
+  const domain = shopDomain();
   const token = secrets.get("SHOPIFY_STOREFRONT_TOKEN");
   if (!domain || !token) throw new Error("Shopify storefront is not configured yet.");
 
@@ -172,7 +177,7 @@ export async function getShopInfo() {
     name: data.shop?.name || "DawineStore",
     domain: data.shop?.primaryDomain?.url || null,
     storefrontConfigured: Boolean(secrets.get("SHOPIFY_STOREFRONT_TOKEN")),
-    domainConfigured: Boolean(secrets.get("SHOPIFY_SHOP_DOMAIN")),
+    domainConfigured: Boolean(shopDomain()),
     adminConfigured: adminConfigured(),
   };
 }

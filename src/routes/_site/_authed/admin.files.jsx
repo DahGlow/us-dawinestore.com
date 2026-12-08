@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Download, FileCode2, Loader2 } from "lucide-react";
+import { Download, FileCode2, Github, Loader2 } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { folderTree, projectFiles } from "@/lib/project-files";
 import { createZip } from "@/lib/zip";
-import { projectServerFilesFn } from "@/lib/server-fns";
+import { projectServerFilesFn, pushProjectToGithubFn } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_site/_authed/admin/files")({
   component: ProjectFilesPage,
@@ -12,7 +12,10 @@ export const Route = createFileRoute("/_site/_authed/admin/files")({
 
 function ProjectFilesPage() {
   const loadServerFiles = useServerFn(projectServerFilesFn);
+  const pushToRepo = useServerFn(pushProjectToGithubFn);
   const [serverFiles, setServerFiles] = useState([]);
+  const [pushing, setPushing] = useState(false);
+  const [pushState, setPushState] = useState(null);
 
   useEffect(() => {
     loadServerFiles()
@@ -45,6 +48,21 @@ function ProjectFilesPage() {
     }
   };
 
+  const pushToGithub = async () => {
+    setPushing(true);
+    setPushState(null);
+    try {
+      const result = await pushToRepo();
+      setPushState({
+        message: `Pushed ${result.files} files to ${result.repo} (${result.branch}) — commit ${String(result.commit).slice(0, 7)}.`,
+      });
+    } catch (error) {
+      setPushState({ error: true, message: error?.message || "Push failed. Please try again." });
+    } finally {
+      setPushing(false);
+    }
+  };
+
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -64,6 +82,34 @@ function ProjectFilesPage() {
           Download project ZIP
         </button>
       </div>
+
+      <section className="mt-4 flex flex-wrap items-center gap-3 border border-border bg-card p-4">
+        <div className="min-w-0">
+          <p className="text-[12px] font-bold">GitHub repository</p>
+          <a
+            href="https://github.com/DahGlow/us-dawinestore.com"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+          >
+            DahGlow/us-dawinestore.com
+          </a>
+        </div>
+        <button
+          type="button"
+          onClick={pushToGithub}
+          disabled={pushing}
+          className="ml-auto inline-flex h-10 items-center gap-2 rounded-xl bg-foreground px-5 text-[11px] font-bold uppercase tracking-[0.14em] text-background disabled:opacity-60"
+        >
+          {pushing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Github className="h-4 w-4" />}
+          {pushing ? "Pushing…" : "Push src/ to GitHub"}
+        </button>
+        {pushState ? (
+          <p className={`w-full text-[11px] ${pushState.error ? "text-destructive" : "text-emerald-500"}`}>
+            {pushState.message}
+          </p>
+        ) : null}
+      </section>
 
       <div className="mt-4 space-y-2">
         {tree.map(([folder, entries]) => (

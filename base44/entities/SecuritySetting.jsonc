@@ -1,0 +1,50 @@
+{
+  "name": "SecuritySetting",
+  "type": "object",
+  "properties": {
+    "rate_limit": {
+      "type": "number",
+      "default": 200,
+      "description": "Catalog requests allowed per IP per minute."
+    },
+    "block_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "challenge_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "trusted_crawlers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_note": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

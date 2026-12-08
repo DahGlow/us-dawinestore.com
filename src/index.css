@@ -99,6 +99,12 @@
   .ghost-card {
     @apply rounded-[2px] border border-border bg-card;
   }
+  .admin-shell .bg-card.border {
+    border-radius: 0.9rem;
+  }
+  .admin-shell .bg-card {
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

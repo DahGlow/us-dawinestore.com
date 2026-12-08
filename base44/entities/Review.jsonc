@@ -1,0 +1,81 @@
+{
+  "name": "Review",
+  "type": "object",
+  "properties": {
+    "product_handle": {
+      "type": "string",
+      "description": "Shopify product handle the review belongs to."
+    },
+    "product_title": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number",
+      "default": 5
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "fit": {
+      "type": "string",
+      "enum": [
+        "Small",
+        "True to size",
+        "Large"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "blue"
+      ]
+    },
+    "size": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "helpful": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "product_handle",
+    "rating",
+    "body"
+  ],
+  "rls": {
+    "read": true,
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

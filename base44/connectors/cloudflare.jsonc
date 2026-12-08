@@ -1,0 +1,7 @@
+{
+  "type": "cloudflare",
+  "scopes": [
+    "user:read",
+    "account:read"
+  ]
+}

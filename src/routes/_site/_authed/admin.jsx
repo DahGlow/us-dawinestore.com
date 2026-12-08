@@ -28,10 +28,10 @@ function AdminLayout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background lg:h-screen lg:flex-row lg:overflow-hidden">
-      <aside className="flex w-full shrink-0 flex-col bg-foreground text-background lg:h-screen lg:w-[236px] lg:overflow-y-auto no-scrollbar">
-        <div className="border-b border-background/15 px-4 py-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-background/50">DawineStore</p>
+    <div className="admin-shell dark flex min-h-screen flex-col bg-background text-foreground transition-colors lg:h-screen lg:flex-row lg:overflow-hidden">
+      <aside className="flex w-full shrink-0 flex-col border-r border-border bg-card lg:h-screen lg:w-[236px] lg:overflow-y-auto no-scrollbar">
+        <div className="border-b border-border px-4 py-4">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">DawineStore</p>
           <p className="text-[14px] font-black tracking-[-0.01em]">Operations</p>
         </div>
         <nav className="flex-1 p-2">
@@ -42,8 +42,10 @@ function AdminLayout() {
                 key={label}
                 to={to}
                 className={cn(
-                  "mb-0.5 flex items-center gap-2.5 px-3 py-2 text-[12px] transition-colors",
-                  active ? "bg-background/10 font-semibold text-background" : "text-background/70 hover:bg-background/5",
+                  "mb-0.5 flex items-center gap-2.5 rounded-xl px-3 py-2 text-[12px] transition-colors",
+                  active
+                    ? "bg-secondary font-semibold text-foreground"
+                    : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
                 )}
               >
                 <Icon className="h-4 w-4" strokeWidth={1.7} />
@@ -52,8 +54,8 @@ function AdminLayout() {
             );
           })}
         </nav>
-        <div className="border-t border-background/15 p-3">
-          <Link to="/" className="flex items-center gap-1 text-[11px] text-background/60 hover:text-background">
+        <div className="border-t border-border p-3">
+          <Link to="/" className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground">
             Open storefront <ArrowUpRight className="h-3 w-3" />
           </Link>
         </div>

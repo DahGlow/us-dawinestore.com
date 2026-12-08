@@ -1,0 +1,121 @@
+{
+  "name": "ImportJob",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human readable job name."
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "store",
+        "collection",
+        "product",
+        "bulk"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "yellow"
+      ],
+      "default": "product"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requested_count": {
+      "type": "number",
+      "default": 10
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "paused",
+        "stopped",
+        "completed",
+        "failed"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "gray",
+        "green",
+        "red"
+      ],
+      "default": "running"
+    },
+    "discovered": {
+      "type": "number",
+      "default": 0
+    },
+    "fetched": {
+      "type": "number",
+      "default": 0
+    },
+    "failed": {
+      "type": "number",
+      "default": 0
+    },
+    "imported": {
+      "type": "number",
+      "default": 0
+    },
+    "queue": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Remaining product URLs to scrape."
+    },
+    "cursor": {
+      "type": "number",
+      "default": 0
+    },
+    "error": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "method",
+    "source_url"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

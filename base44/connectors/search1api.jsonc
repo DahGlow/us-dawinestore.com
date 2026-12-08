@@ -1,0 +1,6 @@
+{
+  "type": "search1api",
+  "scopes": [
+    "offline_access"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "SupportThread",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "First question in the conversation, used as the record title."
+    },
+    "preview": {
+      "type": "string",
+      "description": "Short preview of the latest message."
+    },
+    "agent_requested": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when the shopper asked a human agent to reply."
+    },
+    "rated": {
+      "type": "boolean",
+      "default": false
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "collections": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

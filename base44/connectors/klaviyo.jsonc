@@ -1,0 +1,15 @@
+{
+  "type": "klaviyo",
+  "scopes": [
+    "accounts:read",
+    "campaigns:read",
+    "flows:read",
+    "lists:read",
+    "lists:write",
+    "metrics:read",
+    "profiles:read",
+    "profiles:write",
+    "segments:read",
+    "templates:read"
+  ]
+}

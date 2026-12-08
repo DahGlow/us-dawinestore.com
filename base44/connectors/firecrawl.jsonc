@@ -1,0 +1,6 @@
+{
+  "type": "firecrawl",
+  "scopes": [
+    "firecrawl:global"
+  ]
+}

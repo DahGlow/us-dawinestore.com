@@ -1,0 +1,8 @@
+{
+  "type": "zapier",
+  "scopes": [
+    "openid",
+    "profile",
+    "email"
+  ]
+}

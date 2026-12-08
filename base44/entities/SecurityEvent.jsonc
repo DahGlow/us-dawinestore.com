@@ -1,0 +1,70 @@
+{
+  "name": "SecurityEvent",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "bot_detected",
+        "rate_limited",
+        "blocked",
+        "challenged",
+        "crawler_allowed"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "red",
+        "purple",
+        "green"
+      ],
+      "default": "bot_detected"
+    },
+    "ip": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "user_agent": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "description": "What the guard did: allow, challenge, block or throttle."
+    },
+    "detail": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "type",
+    "ip"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "ImportProduct",
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Exact source URL including .html and query parameters."
+    },
+    "source_store": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "short_description": {
+      "type": "string"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "price": {
+      "type": "number"
+    },
+    "compare_at": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "product_type": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sizes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "colors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sku": {
+      "type": "string"
+    },
+    "handle": {
+      "type": "string",
+      "description": "Shopify handle, prefixed with dawinestore-."
+    },
+    "seo_title": {
+      "type": "string"
+    },
+    "seo_description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "fetched",
+        "failed",
+        "ready",
+        "imported",
+        "skipped"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "red",
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "pending"
+    },
+    "error": {
+      "type": "string"
+    },
+    "retry_count": {
+      "type": "number",
+      "default": 0
+    },
+    "shopify_id": {
+      "type": "string"
+    },
+    "shopify_url": {
+      "type": "string"
+    },
+    "position": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "job_id",
+    "source_url"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

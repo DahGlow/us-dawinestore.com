@@ -3,5 +3,29 @@
   "name": "nameless-pond-8028",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "src/server.js"
+  "main": "@tanstack/react-start/server-entry",
+  "vars": {
+		"VITE_BASE44_APP_ID": "6b17ac195ece7e95a3d2bf6b",
+		"VITE_BASE44_APP_BASE_URL": "https://dawine-style-hub.base44.app"
+	},
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true
+    },
+    "issues": {
+      "enabled": true
+    }
+  },
+	"assets__added": {}
 }

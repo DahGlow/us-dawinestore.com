@@ -15,7 +15,7 @@ function OrdersPage() {
 
   return (
     <AccountShell title="My Orders">
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-card px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3">
         <p className="text-[12px] font-semibold">Purchased in</p>
         <select aria-label="Order period" className="h-9 border border-input bg-card px-2 text-[12px] outline-none">
           <option>All Orders</option>
@@ -24,7 +24,7 @@ function OrdersPage() {
         </select>
       </div>
 
-      <div className="mt-3 border border-border bg-card px-4 py-8 text-center">
+      <div className="mt-3 rounded-2xl border border-border bg-card px-4 py-8 text-center">
         <Package className="mx-auto h-7 w-7 text-muted-foreground" strokeWidth={1.5} />
         <p className="mt-2 text-[13px] font-semibold">No orders to show here</p>
         <p className="mx-auto mt-1 max-w-sm text-[11px] leading-relaxed text-muted-foreground">

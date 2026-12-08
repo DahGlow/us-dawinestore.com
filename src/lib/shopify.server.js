@@ -173,7 +173,7 @@ export async function getShopInfo() {
     domain: data.shop?.primaryDomain?.url || null,
     storefrontConfigured: Boolean(secrets.get("SHOPIFY_STOREFRONT_TOKEN")),
     domainConfigured: Boolean(secrets.get("SHOPIFY_SHOP_DOMAIN")),
-    adminConfigured: Boolean(secrets.get("BASE44_SHOPIFY_KEY")),
+    adminConfigured: adminConfigured(),
   };
 }
 
@@ -288,25 +288,46 @@ export async function removeCartLines(cartId, lineIds) {
   return mapCart(data.cartLinesRemove?.cart);
 }
 
-// Admin API work goes through Base44's proxy, never straight to Shopify.
-export async function adminGraphql(query, variables = {}) {
-  const key = secrets.get("BASE44_SHOPIFY_KEY");
-  if (!key) throw new Error("Shopify admin access is not connected yet.");
-  const request = getRequest();
-  const apiUrl = request?.headers?.get("base44-api-url");
-  if (!apiUrl) throw new Error("Admin requests are only available inside the app.");
+export function adminConfigured() {
+  return Boolean(secrets.get("SHOPIFY_STOREFRONT_TOKEN") && process.env.BASE44_APP_ID);
+}
 
-  const response = await fetch(`${apiUrl}/api/shopify/admin/graphql`, {
+async function hmacHex(secret, message) {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, encoder.encode(message));
+  return Array.from(new Uint8Array(mac)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// Admin API work goes through Base44's signed gateway, never straight to Shopify,
+// so the store's admin key never leaves the server.
+export async function adminGraphql(query, variables = {}) {
+  const secret = secrets.get("SHOPIFY_STOREFRONT_TOKEN");
+  const appId = process.env.BASE44_APP_ID;
+  if (!secret || !appId) throw new Error("Shopify admin access is not connected yet.");
+
+  const request = getRequest();
+  const apiUrl = request?.headers?.get("base44-api-url") || "https://base44.app";
+  const state = request?.headers?.get("base44-state");
+
+  const payload = JSON.stringify({ query, variables });
+  const timestamp = String(Date.now());
+  const headers = {
+    "Content-Type": "application/json",
+    "x-dawine-timestamp": timestamp,
+    "x-dawine-signature": await hmacHex(secret, `${timestamp}.${payload}`),
+  };
+  if (state) headers["base44-state"] = state;
+
+  const response = await fetch(`${apiUrl}/api/apps/${process.env.BASE44_APP_ID}/functions/shopifyAdmin`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Base44-Shopify-Key": key,
-      "Base44-State": request.headers.get("base44-state") ?? "",
-    },
-    body: JSON.stringify({ query, variables }),
+    headers,
+    body: payload,
   });
-  const body = await response.json().catch(() => ({}));
-  if (body.errors?.length) throw new Error(body.errors[0].message);
+
+  const result = await response.json().catch(() => ({}));
+  if (result?.error) throw new Error(result.error);
+  if (result?.errors?.length) throw new Error(result.errors[0].message);
   if (!response.ok) throw new Error("Shopify admin request failed");
-  return body.data ?? {};
+  return result.data ?? {};
 }

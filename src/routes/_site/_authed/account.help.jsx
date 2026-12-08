@@ -46,7 +46,7 @@ function HelpPage() {
 
   return (
     <AccountShell title="Get Help">
-      <ul className="divide-y divide-border border border-border bg-card">
+      <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
         {topics.map(({ Icon, title, body, to, label }) => (
           <li key={title} className="flex items-start gap-3 px-4 py-4">
             <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.7} />
@@ -62,7 +62,7 @@ function HelpPage() {
         ))}
       </ul>
 
-      <section className="mt-4 border border-border bg-card p-4">
+      <section className="mt-4 rounded-2xl border border-border bg-card p-4">
         <div className="flex items-start gap-3">
           <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.7} />
           <div>

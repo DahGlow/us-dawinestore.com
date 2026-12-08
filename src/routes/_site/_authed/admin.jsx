@@ -36,7 +36,7 @@ function AdminLayout() {
         </div>
         <nav className="flex-1 p-2">
           {ADMIN_LINKS.map(({ label, to, Icon }) => {
-            const active = pathname === to;
+            const active = to === "/admin" ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
             return (
               <Link
                 key={label}

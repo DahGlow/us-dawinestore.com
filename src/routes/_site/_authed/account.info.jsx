@@ -35,7 +35,7 @@ function MyInfoPage() {
 
   return (
     <AccountShell title="My Info">
-      <section className="border border-border bg-card">
+      <section className="rounded-2xl rounded-2xl border border-border bg-card">
         <h2 className="border-b border-border px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em]">
           Contact details
         </h2>
@@ -72,7 +72,7 @@ function MyInfoPage() {
         </form>
       </section>
 
-      <section className="mt-4 border border-border bg-card p-4">
+      <section className="mt-4 rounded-2xl rounded-2xl border border-border bg-card p-4">
         <h2 className="text-[11px] font-bold uppercase tracking-[0.14em]">About you</h2>
         <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
           Birthday, gender and social handles are managed in your Shopify customer account, so they stay in one place

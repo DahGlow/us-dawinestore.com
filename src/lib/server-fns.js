@@ -222,7 +222,22 @@ export const getShopifyCredentialFn = createServerFn({ method: "GET" })
     }
 
     const record = await loadCredentialRecord(context.getBase44().asServiceRole);
-    return { defaultDomain, credential: describeCredential(record) };
+
+    let platformAdmin = false;
+    let platformError = "";
+    try {
+      await adminGraphql(`query { shop { name currencyCode } }`);
+      platformAdmin = true;
+    } catch (error) {
+      platformError = error?.message || "Shopify admin API is unavailable.";
+    }
+
+    return {
+      defaultDomain,
+      credential: describeCredential(record),
+      platformAdmin,
+      platformError,
+    };
   });
 
 export const runShopifyTokenFn = createServerFn({ method: "POST" })

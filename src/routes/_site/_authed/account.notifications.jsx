@@ -78,7 +78,7 @@ function NotificationsPage() {
         <p className="text-[12px] text-muted-foreground">Loading your preferences…</p>
       ) : (
         <>
-          <section className="border border-border bg-card p-4">
+          <section className="rounded-2xl border border-border bg-card p-4">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.14em]">Sign up for texts</h2>
             <form onSubmit={signUpTexts} className="mt-3">
               <input
@@ -148,7 +148,7 @@ function NotificationsPage() {
                     key={label}
                     to="/shop"
                     search={{ q: label }}
-                    className="flex items-center justify-between border border-border bg-card px-3 py-2 text-[11px] font-semibold"
+                    className="flex items-center justify-between rounded-2xl border border-border bg-card px-3 py-2 text-[11px] font-semibold"
                   >
                     See more {label} items
                     <ChevronRight className="h-3.5 w-3.5" />

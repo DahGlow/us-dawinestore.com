@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ExternalLink, Loader2, Pencil, Trash2, Upload } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Loader2, Pencil, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Image } from "@/components/ui/image";
 import { money } from "@/lib/format";
@@ -203,6 +204,15 @@ export function ImportResults({ products = [], onChanged }) {
                 {product.status}
               </span>
               <div className="flex gap-1">
+                <Link
+                  to="/admin/import/product/$productId"
+                  params={{ productId: product.id }}
+                  aria-label="Open product editor"
+                  title="Open product editor"
+                  className="p-1"
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
                 <button type="button" onClick={() => startEdit(product)} aria-label="Edit product" className="p-1">
                   <Pencil className="h-3.5 w-3.5" />
                 </button>

@@ -252,6 +252,51 @@ export async function createShopifyProduct(product) {
     .replace(/\n{2,}/g, "</p><p>")
     .replace(/\n/g, "<br/>")}</p>`;
 
+  const variantRows = (Array.isArray(product.variants) ? product.variants : []).filter(
+    (variant) => variant && (variant.size || variant.color),
+  );
+  const sizes = [...new Set(variantRows.map((variant) => variant.size).filter(Boolean))];
+  const colors = [...new Set(variantRows.map((variant) => variant.color).filter(Boolean))];
+
+  const optionList = [];
+  if (sizes.length) optionList.push({ name: "Size", values: sizes.map((name) => ({ name })) });
+  if (colors.length) optionList.push({ name: "Color", values: colors.map((name) => ({ name })) });
+
+  const seenCombos = new Set();
+  const variantInputs = variantRows.length
+    ? variantRows
+        .filter((variant) => {
+          const key = `${variant.size || ""}|${variant.color || ""}`;
+          if (seenCombos.has(key)) return false;
+          seenCombos.add(key);
+          return true;
+        })
+        .map((variant) => {
+          const optionValues = [];
+          if (sizes.length) optionValues.push({ optionName: "Size", name: variant.size || sizes[0] });
+          if (colors.length) optionValues.push({ optionName: "Color", name: variant.color || colors[0] });
+          const variantPrice = Number(variant.price ?? product.price ?? 0).toFixed(2);
+          const variantCompare =
+            variant.compare_at && Number(variant.compare_at) > Number(variantPrice)
+              ? Number(variant.compare_at).toFixed(2)
+              : null;
+          return {
+            optionValues,
+            price: variantPrice,
+            ...(variantCompare ? { compareAtPrice: variantCompare } : {}),
+            ...(variant.sku ? { sku: String(variant.sku).slice(0, 60) } : {}),
+            ...(variant.barcode ? { barcode: String(variant.barcode).slice(0, 60) } : {}),
+          };
+        })
+    : [
+        {
+          optionValues: [{ optionName: "Title", name: "Default Title" }],
+          price,
+          ...(compareAt ? { compareAtPrice: compareAt } : {}),
+          ...(product.sku ? { sku: String(product.sku).slice(0, 60) } : {}),
+        },
+      ];
+
   const input = {
     title,
     handle,
@@ -261,15 +306,8 @@ export async function createShopifyProduct(product) {
     tags: (product.tags || []).slice(0, 40),
     status: "ACTIVE",
     seo: { title: product.seo_title || title, description: product.seo_description || "" },
-    productOptions: [{ name: "Title", values: [{ name: "Default Title" }] }],
-    variants: [
-      {
-        optionValues: [{ optionName: "Title", name: "Default Title" }],
-        price,
-        ...(compareAt ? { compareAtPrice: compareAt } : {}),
-        ...(product.sku ? { sku: String(product.sku).slice(0, 60) } : {}),
-      },
-    ],
+    productOptions: optionList.length ? optionList : [{ name: "Title", values: [{ name: "Default Title" }] }],
+    variants: variantInputs,
   };
 
   const created = await adminGraphql(
@@ -315,5 +353,91 @@ export async function createShopifyProduct(product) {
     // Publishing issues surface as an unpublished product in Shopify admin.
   }
 
-  return { id: shopifyProduct.id, handle: shopifyProduct.handle, title: shopifyProduct.title };
+  const warnings = await writeMetafields(shopifyProduct.id, product.metafields);
+  const domain = secrets.get("SHOPIFY_SHOP_DOMAIN");
+
+  return {
+    id: shopifyProduct.id,
+    handle: shopifyProduct.handle,
+    title: shopifyProduct.title,
+    url: domain ? `https://${domain}/products/${shopifyProduct.handle}` : "",
+    warnings,
+  };
+}
+
+async function writeMetafields(ownerId, metafields) {
+  const list = (Array.isArray(metafields) ? metafields : []).filter(
+    (field) => field?.namespace && field?.key && field?.type,
+  );
+  if (!list.length) return [];
+
+  try {
+    const result = await adminGraphql(
+      `mutation MetafieldsSet($metafields: [MetafieldsSetInput!]!) {
+        metafieldsSet(metafields: $metafields) {
+          metafields { id key namespace }
+          userErrors { field message }
+        }
+      }`,
+      {
+        metafields: list.slice(0, 25).map((field) => ({
+          ownerId,
+          namespace: String(field.namespace).slice(0, 60),
+          key: String(field.key).slice(0, 60),
+          type: String(field.type).slice(0, 60),
+          value: String(field.value ?? ""),
+        })),
+      },
+    );
+    const errors = result.metafieldsSet?.userErrors ?? [];
+    return errors.map((error) => error.message);
+  } catch (error) {
+    return [String(error?.message || "Metafields could not be saved.")];
+  }
+}
+
+export async function updateShopifyProduct(product) {
+  const id = product.shopify_id;
+  if (!id) throw new Error("This product has no Shopify ID yet.");
+
+  const title = String(product.title || "Imported product").slice(0, 255);
+  const descriptionHtml = `<p>${String(product.description || "")
+    .replace(/\n{2,}/g, "</p><p>")
+    .replace(/\n/g, "<br/>")}</p>`;
+
+  const updated = await adminGraphql(
+    `mutation ProductUpdate($product: ProductUpdateInput!) {
+      productUpdate(product: $product) {
+        product { id handle title }
+        userErrors { field message }
+      }
+    }`,
+    {
+      product: {
+        id,
+        title,
+        descriptionHtml,
+        vendor: product.vendor || "DawineStore",
+        productType: product.product_type || "",
+        tags: (product.tags || []).slice(0, 40),
+        seo: { title: product.seo_title || title, description: product.seo_description || "" },
+      },
+    },
+  );
+
+  const errors = updated.productUpdate?.userErrors ?? [];
+  if (errors.length) throw new Error(errors.map((error) => error.message).join("; "));
+  const saved = updated.productUpdate?.product;
+  if (!saved?.id) throw new Error("Shopify did not confirm the update.");
+
+  const warnings = await writeMetafields(saved.id, product.metafields);
+  const domain = secrets.get("SHOPIFY_SHOP_DOMAIN");
+
+  return {
+    id: saved.id,
+    handle: saved.handle,
+    title: saved.title,
+    url: domain ? `https://${domain}/products/${saved.handle}` : "",
+    warnings,
+  };
 }

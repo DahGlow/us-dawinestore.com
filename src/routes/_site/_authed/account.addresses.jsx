@@ -105,7 +105,7 @@ function AddressesPage() {
         {loading ? (
           <p className="text-[12px] text-muted-foreground">Loading your addresses…</p>
         ) : addresses.length === 0 ? (
-          <div className="border border-border bg-card px-4 py-8 text-center">
+          <div className="rounded-2xl border border-border bg-card px-4 py-8 text-center">
             <MapPin className="mx-auto h-6 w-6 text-muted-foreground" strokeWidth={1.5} />
             <p className="mt-2 text-[12px] font-medium">No saved addresses yet</p>
             <p className="mt-1 text-[11px] text-muted-foreground">Add one to speed up checkout.</p>
@@ -113,7 +113,7 @@ function AddressesPage() {
         ) : (
           <ul className="space-y-3">
             {addresses.map((address) => (
-              <li key={address.id} className="border border-border bg-card p-4">
+              <li key={address.id} className="rounded-2xl border border-border bg-card p-4">
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.8} />
                   <div className="min-w-0 flex-1">
@@ -184,7 +184,7 @@ function AddressesPage() {
       {/* Desktop: modal */}
       {open ? (
         <div className="fixed inset-0 z-50 hidden items-center justify-center bg-foreground/40 p-4 lg:flex">
-          <div className="w-full max-w-lg border border-border bg-card">
+          <div className="w-full max-w-lg rounded-2xl border border-border bg-card">
             <AddressForm
               value={draft}
               onChange={setDraft}

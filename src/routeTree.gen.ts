@@ -46,6 +46,11 @@ import { Route as SiteAuthedAdminProductsRouteImport } from './routes/_site/_aut
 import { Route as SiteAuthedAdminSecurityRouteImport } from './routes/_site/_authed/admin.security'
 import { Route as SiteAuthedAdminShopifyRouteImport } from './routes/_site/_authed/admin.shopify'
 import { Route as SiteAuthedAdminShopifyAccessRouteImport } from './routes/_site/_authed/admin.shopify-access'
+import { Route as SiteAuthedAdminImportIndexRouteImport } from './routes/_site/_authed/admin.import.index'
+import { Route as SiteAuthedAdminImportBulkRouteImport } from './routes/_site/_authed/admin.import.bulk'
+import { Route as SiteAuthedAdminImportCollectionRouteImport } from './routes/_site/_authed/admin.import.collection'
+import { Route as SiteAuthedAdminImportStoreRouteImport } from './routes/_site/_authed/admin.import.store'
+import { Route as SiteAuthedAdminImportProductProductIdRouteImport } from './routes/_site/_authed/admin.import.product.$productId'
 
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
@@ -234,6 +239,36 @@ const SiteAuthedAdminShopifyAccessRoute =
     path: '/shopify-access',
     getParentRoute: () => SiteAuthedAdminRoute,
   } as any)
+const SiteAuthedAdminImportIndexRoute =
+  SiteAuthedAdminImportIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => SiteAuthedAdminImportRoute,
+  } as any)
+const SiteAuthedAdminImportBulkRoute =
+  SiteAuthedAdminImportBulkRouteImport.update({
+    id: '/bulk',
+    path: '/bulk',
+    getParentRoute: () => SiteAuthedAdminImportRoute,
+  } as any)
+const SiteAuthedAdminImportCollectionRoute =
+  SiteAuthedAdminImportCollectionRouteImport.update({
+    id: '/collection',
+    path: '/collection',
+    getParentRoute: () => SiteAuthedAdminImportRoute,
+  } as any)
+const SiteAuthedAdminImportStoreRoute =
+  SiteAuthedAdminImportStoreRouteImport.update({
+    id: '/store',
+    path: '/store',
+    getParentRoute: () => SiteAuthedAdminImportRoute,
+  } as any)
+const SiteAuthedAdminImportProductProductIdRoute =
+  SiteAuthedAdminImportProductProductIdRouteImport.update({
+    id: '/product/$productId',
+    path: '/product/$productId',
+    getParentRoute: () => SiteAuthedAdminImportRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -263,7 +298,7 @@ export interface FileRoutesByFullPath {
   '/account/notify': typeof SiteAuthedAccountNotifyRoute
   '/account/orders': typeof SiteAuthedAccountOrdersRoute
   '/admin/files': typeof SiteAuthedAdminFilesRoute
-  '/admin/import': typeof SiteAuthedAdminImportRoute
+  '/admin/import': typeof SiteAuthedAdminImportRouteWithChildren
   '/admin/orders': typeof SiteAuthedAdminOrdersRoute
   '/admin/products': typeof SiteAuthedAdminProductsRoute
   '/admin/security': typeof SiteAuthedAdminSecurityRoute
@@ -271,6 +306,11 @@ export interface FileRoutesByFullPath {
   '/admin/shopify-access': typeof SiteAuthedAdminShopifyAccessRoute
   '/account/': typeof SiteAuthedAccountIndexRoute
   '/admin/': typeof SiteAuthedAdminIndexRoute
+  '/admin/import/bulk': typeof SiteAuthedAdminImportBulkRoute
+  '/admin/import/collection': typeof SiteAuthedAdminImportCollectionRoute
+  '/admin/import/store': typeof SiteAuthedAdminImportStoreRoute
+  '/admin/import/': typeof SiteAuthedAdminImportIndexRoute
+  '/admin/import/product/$productId': typeof SiteAuthedAdminImportProductProductIdRoute
 }
 export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
@@ -299,7 +339,6 @@ export interface FileRoutesByTo {
   '/account/notify': typeof SiteAuthedAccountNotifyRoute
   '/account/orders': typeof SiteAuthedAccountOrdersRoute
   '/admin/files': typeof SiteAuthedAdminFilesRoute
-  '/admin/import': typeof SiteAuthedAdminImportRoute
   '/admin/orders': typeof SiteAuthedAdminOrdersRoute
   '/admin/products': typeof SiteAuthedAdminProductsRoute
   '/admin/security': typeof SiteAuthedAdminSecurityRoute
@@ -307,6 +346,11 @@ export interface FileRoutesByTo {
   '/admin/shopify-access': typeof SiteAuthedAdminShopifyAccessRoute
   '/account': typeof SiteAuthedAccountIndexRoute
   '/admin': typeof SiteAuthedAdminIndexRoute
+  '/admin/import/bulk': typeof SiteAuthedAdminImportBulkRoute
+  '/admin/import/collection': typeof SiteAuthedAdminImportCollectionRoute
+  '/admin/import/store': typeof SiteAuthedAdminImportStoreRoute
+  '/admin/import': typeof SiteAuthedAdminImportIndexRoute
+  '/admin/import/product/$productId': typeof SiteAuthedAdminImportProductProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -339,7 +383,7 @@ export interface FileRoutesById {
   '/_site/_authed/account/notify': typeof SiteAuthedAccountNotifyRoute
   '/_site/_authed/account/orders': typeof SiteAuthedAccountOrdersRoute
   '/_site/_authed/admin/files': typeof SiteAuthedAdminFilesRoute
-  '/_site/_authed/admin/import': typeof SiteAuthedAdminImportRoute
+  '/_site/_authed/admin/import': typeof SiteAuthedAdminImportRouteWithChildren
   '/_site/_authed/admin/orders': typeof SiteAuthedAdminOrdersRoute
   '/_site/_authed/admin/products': typeof SiteAuthedAdminProductsRoute
   '/_site/_authed/admin/security': typeof SiteAuthedAdminSecurityRoute
@@ -347,6 +391,11 @@ export interface FileRoutesById {
   '/_site/_authed/admin/shopify-access': typeof SiteAuthedAdminShopifyAccessRoute
   '/_site/_authed/account/': typeof SiteAuthedAccountIndexRoute
   '/_site/_authed/admin/': typeof SiteAuthedAdminIndexRoute
+  '/_site/_authed/admin/import/bulk': typeof SiteAuthedAdminImportBulkRoute
+  '/_site/_authed/admin/import/collection': typeof SiteAuthedAdminImportCollectionRoute
+  '/_site/_authed/admin/import/store': typeof SiteAuthedAdminImportStoreRoute
+  '/_site/_authed/admin/import/': typeof SiteAuthedAdminImportIndexRoute
+  '/_site/_authed/admin/import/product/$productId': typeof SiteAuthedAdminImportProductProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -386,6 +435,11 @@ export interface FileRouteTypes {
     | '/admin/shopify-access'
     | '/account/'
     | '/admin/'
+    | '/admin/import/bulk'
+    | '/admin/import/collection'
+    | '/admin/import/store'
+    | '/admin/import/'
+    | '/admin/import/product/$productId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/forgot-password'
@@ -414,7 +468,6 @@ export interface FileRouteTypes {
     | '/account/notify'
     | '/account/orders'
     | '/admin/files'
-    | '/admin/import'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/security'
@@ -422,6 +475,11 @@ export interface FileRouteTypes {
     | '/admin/shopify-access'
     | '/account'
     | '/admin'
+    | '/admin/import/bulk'
+    | '/admin/import/collection'
+    | '/admin/import/store'
+    | '/admin/import'
+    | '/admin/import/product/$productId'
   id:
     | '__root__'
     | '/_site'
@@ -461,6 +519,11 @@ export interface FileRouteTypes {
     | '/_site/_authed/admin/shopify-access'
     | '/_site/_authed/account/'
     | '/_site/_authed/admin/'
+    | '/_site/_authed/admin/import/bulk'
+    | '/_site/_authed/admin/import/collection'
+    | '/_site/_authed/admin/import/store'
+    | '/_site/_authed/admin/import/'
+    | '/_site/_authed/admin/import/product/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -734,12 +797,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteAuthedAdminShopifyAccessRouteImport
       parentRoute: typeof SiteAuthedAdminRoute
     }
+    '/_site/_authed/admin/import/': {
+      id: '/_site/_authed/admin/import/'
+      path: '/'
+      fullPath: '/admin/import/'
+      preLoaderRoute: typeof SiteAuthedAdminImportIndexRouteImport
+      parentRoute: typeof SiteAuthedAdminImportRoute
+    }
+    '/_site/_authed/admin/import/bulk': {
+      id: '/_site/_authed/admin/import/bulk'
+      path: '/bulk'
+      fullPath: '/admin/import/bulk'
+      preLoaderRoute: typeof SiteAuthedAdminImportBulkRouteImport
+      parentRoute: typeof SiteAuthedAdminImportRoute
+    }
+    '/_site/_authed/admin/import/collection': {
+      id: '/_site/_authed/admin/import/collection'
+      path: '/collection'
+      fullPath: '/admin/import/collection'
+      preLoaderRoute: typeof SiteAuthedAdminImportCollectionRouteImport
+      parentRoute: typeof SiteAuthedAdminImportRoute
+    }
+    '/_site/_authed/admin/import/store': {
+      id: '/_site/_authed/admin/import/store'
+      path: '/store'
+      fullPath: '/admin/import/store'
+      preLoaderRoute: typeof SiteAuthedAdminImportStoreRouteImport
+      parentRoute: typeof SiteAuthedAdminImportRoute
+    }
+    '/_site/_authed/admin/import/product/$productId': {
+      id: '/_site/_authed/admin/import/product/$productId'
+      path: '/product/$productId'
+      fullPath: '/admin/import/product/$productId'
+      preLoaderRoute: typeof SiteAuthedAdminImportProductProductIdRouteImport
+      parentRoute: typeof SiteAuthedAdminImportRoute
+    }
   }
 }
 
+interface SiteAuthedAdminImportRouteChildren {
+  SiteAuthedAdminImportBulkRoute: typeof SiteAuthedAdminImportBulkRoute
+  SiteAuthedAdminImportCollectionRoute: typeof SiteAuthedAdminImportCollectionRoute
+  SiteAuthedAdminImportStoreRoute: typeof SiteAuthedAdminImportStoreRoute
+  SiteAuthedAdminImportIndexRoute: typeof SiteAuthedAdminImportIndexRoute
+  SiteAuthedAdminImportProductProductIdRoute: typeof SiteAuthedAdminImportProductProductIdRoute
+}
+
+const SiteAuthedAdminImportRouteChildren: SiteAuthedAdminImportRouteChildren = {
+  SiteAuthedAdminImportBulkRoute: SiteAuthedAdminImportBulkRoute,
+  SiteAuthedAdminImportCollectionRoute: SiteAuthedAdminImportCollectionRoute,
+  SiteAuthedAdminImportStoreRoute: SiteAuthedAdminImportStoreRoute,
+  SiteAuthedAdminImportIndexRoute: SiteAuthedAdminImportIndexRoute,
+  SiteAuthedAdminImportProductProductIdRoute:
+    SiteAuthedAdminImportProductProductIdRoute,
+}
+
+const SiteAuthedAdminImportRouteWithChildren =
+  SiteAuthedAdminImportRoute._addFileChildren(
+    SiteAuthedAdminImportRouteChildren,
+  )
+
 interface SiteAuthedAdminRouteChildren {
   SiteAuthedAdminFilesRoute: typeof SiteAuthedAdminFilesRoute
-  SiteAuthedAdminImportRoute: typeof SiteAuthedAdminImportRoute
+  SiteAuthedAdminImportRoute: typeof SiteAuthedAdminImportRouteWithChildren
   SiteAuthedAdminOrdersRoute: typeof SiteAuthedAdminOrdersRoute
   SiteAuthedAdminProductsRoute: typeof SiteAuthedAdminProductsRoute
   SiteAuthedAdminSecurityRoute: typeof SiteAuthedAdminSecurityRoute
@@ -750,7 +870,7 @@ interface SiteAuthedAdminRouteChildren {
 
 const SiteAuthedAdminRouteChildren: SiteAuthedAdminRouteChildren = {
   SiteAuthedAdminFilesRoute: SiteAuthedAdminFilesRoute,
-  SiteAuthedAdminImportRoute: SiteAuthedAdminImportRoute,
+  SiteAuthedAdminImportRoute: SiteAuthedAdminImportRouteWithChildren,
   SiteAuthedAdminOrdersRoute: SiteAuthedAdminOrdersRoute,
   SiteAuthedAdminProductsRoute: SiteAuthedAdminProductsRoute,
   SiteAuthedAdminSecurityRoute: SiteAuthedAdminSecurityRoute,

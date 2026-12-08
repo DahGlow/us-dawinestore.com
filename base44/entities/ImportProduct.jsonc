@@ -52,6 +52,13 @@
         "type": "string"
       }
     },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Collection handles this product should belong to."
+    },
     "sizes": {
       "type": "array",
       "items": {
@@ -62,6 +69,60 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "variants": {
+      "type": "array",
+      "description": "Editable variant rows sent to Shopify with the product.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "compare_at": {
+            "type": "number"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "barcode": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metafields": {
+      "type": "array",
+      "description": "Shopify metafields written with the product.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "namespace": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
       }
     },
     "sku": {

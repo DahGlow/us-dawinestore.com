@@ -129,14 +129,14 @@ function SecurityPage() {
           </label>
           <button
             type="button"
-            onClick={() => saveSettings({ rate_limit: rateLimit })}
+            onClick={() => changeSettings({ rate_limit: rateLimit })}
             className="bg-foreground px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-background"
           >
             Save limit
           </button>
           <button
             type="button"
-            onClick={() => saveSettings({ block_enabled: !data.settings.block_enabled })}
+            onClick={() => changeSettings({ block_enabled: !data.settings.block_enabled })}
             className="border border-border px-3 py-2 text-[11px]"
           >
             Automation blocking: {data.settings.block_enabled ? "on" : "off"}

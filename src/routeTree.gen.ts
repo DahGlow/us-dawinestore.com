@@ -22,7 +22,6 @@ import { Route as SiteCartRouteImport } from './routes/_site/cart'
 import { Route as SiteShopRouteImport } from './routes/_site/shop'
 import { Route as SiteSuperDealsRouteImport } from './routes/_site/super-deals'
 import { Route as SiteWishlistRouteImport } from './routes/_site/wishlist'
-import { Route as ApiGithubProbeRouteImport } from './routes/api/github-probe'
 import { Route as ApiHelloRouteImport } from './routes/api/hello'
 import { Route as SiteAuthedAdminRouteImport } from './routes/_site/_authed/admin'
 import { Route as SiteCollectionsHandleRouteImport } from './routes/_site/collections.$handle'
@@ -115,11 +114,6 @@ const SiteWishlistRoute = SiteWishlistRouteImport.update({
   id: '/wishlist',
   path: '/wishlist',
   getParentRoute: () => SiteRoute,
-} as any)
-const ApiGithubProbeRoute = ApiGithubProbeRouteImport.update({
-  id: '/api/github-probe',
-  path: '/api/github-probe',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHelloRoute = ApiHelloRouteImport.update({
   id: '/api/hello',
@@ -288,7 +282,6 @@ export interface FileRoutesByFullPath {
   '/shop': typeof SiteShopRoute
   '/super-deals': typeof SiteSuperDealsRoute
   '/wishlist': typeof SiteWishlistRoute
-  '/api/github-probe': typeof ApiGithubProbeRoute
   '/api/hello': typeof ApiHelloRoute
   '/admin': typeof SiteAuthedAdminRouteWithChildren
   '/collections/$handle': typeof SiteCollectionsHandleRoute
@@ -331,7 +324,6 @@ export interface FileRoutesByTo {
   '/shop': typeof SiteShopRoute
   '/super-deals': typeof SiteSuperDealsRoute
   '/wishlist': typeof SiteWishlistRoute
-  '/api/github-probe': typeof ApiGithubProbeRoute
   '/api/hello': typeof ApiHelloRoute
   '/collections/$handle': typeof SiteCollectionsHandleRoute
   '/product/$handle': typeof SiteProductHandleRoute
@@ -374,7 +366,6 @@ export interface FileRoutesById {
   '/_site/shop': typeof SiteShopRoute
   '/_site/super-deals': typeof SiteSuperDealsRoute
   '/_site/wishlist': typeof SiteWishlistRoute
-  '/api/github-probe': typeof ApiGithubProbeRoute
   '/api/hello': typeof ApiHelloRoute
   '/_site/': typeof SiteIndexRoute
   '/_site/_authed/admin': typeof SiteAuthedAdminRouteWithChildren
@@ -420,7 +411,6 @@ export interface FileRouteTypes {
     | '/shop'
     | '/super-deals'
     | '/wishlist'
-    | '/api/github-probe'
     | '/api/hello'
     | '/admin'
     | '/collections/$handle'
@@ -463,7 +453,6 @@ export interface FileRouteTypes {
     | '/shop'
     | '/super-deals'
     | '/wishlist'
-    | '/api/github-probe'
     | '/api/hello'
     | '/collections/$handle'
     | '/product/$handle'
@@ -505,7 +494,6 @@ export interface FileRouteTypes {
     | '/_site/shop'
     | '/_site/super-deals'
     | '/_site/wishlist'
-    | '/api/github-probe'
     | '/api/hello'
     | '/_site/'
     | '/_site/_authed/admin'
@@ -545,7 +533,6 @@ export interface RootRouteChildren {
   MfaRoute: typeof MfaRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  ApiGithubProbeRoute: typeof ApiGithubProbeRoute
   ApiHelloRoute: typeof ApiHelloRoute
 }
 
@@ -641,13 +628,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/wishlist'
       preLoaderRoute: typeof SiteWishlistRouteImport
       parentRoute: typeof SiteRoute
-    }
-    '/api/github-probe': {
-      id: '/api/github-probe'
-      path: '/api/github-probe'
-      fullPath: '/api/github-probe'
-      preLoaderRoute: typeof ApiGithubProbeRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/api/hello': {
       id: '/api/hello'
@@ -972,7 +952,6 @@ const rootRouteChildren: RootRouteChildren = {
   MfaRoute: MfaRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  ApiGithubProbeRoute: ApiGithubProbeRoute,
   ApiHelloRoute: ApiHelloRoute,
 }
 export const routeTree = rootRouteImport

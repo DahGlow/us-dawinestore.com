@@ -23,6 +23,7 @@ import { Route as SiteShopRouteImport } from './routes/_site/shop'
 import { Route as SiteSuperDealsRouteImport } from './routes/_site/super-deals'
 import { Route as SiteWishlistRouteImport } from './routes/_site/wishlist'
 import { Route as ApiHelloRouteImport } from './routes/api/hello'
+import { Route as OauthConsentRouteImport } from './routes/oauth/consent'
 import { Route as SiteAuthedAdminRouteImport } from './routes/_site/_authed/admin'
 import { Route as SiteCollectionsHandleRouteImport } from './routes/_site/collections.$handle'
 import { Route as SiteProductHandleRouteImport } from './routes/_site/product.$handle'
@@ -118,6 +119,11 @@ const SiteWishlistRoute = SiteWishlistRouteImport.update({
 const ApiHelloRoute = ApiHelloRouteImport.update({
   id: '/api/hello',
   path: '/api/hello',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OauthConsentRoute = OauthConsentRouteImport.update({
+  id: '/oauth/consent',
+  path: '/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SiteAuthedAdminRoute = SiteAuthedAdminRouteImport.update({
@@ -283,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/super-deals': typeof SiteSuperDealsRoute
   '/wishlist': typeof SiteWishlistRoute
   '/api/hello': typeof ApiHelloRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/admin': typeof SiteAuthedAdminRouteWithChildren
   '/collections/$handle': typeof SiteCollectionsHandleRoute
   '/product/$handle': typeof SiteProductHandleRoute
@@ -325,6 +332,7 @@ export interface FileRoutesByTo {
   '/super-deals': typeof SiteSuperDealsRoute
   '/wishlist': typeof SiteWishlistRoute
   '/api/hello': typeof ApiHelloRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/collections/$handle': typeof SiteCollectionsHandleRoute
   '/product/$handle': typeof SiteProductHandleRoute
   '/reviews/$handle': typeof SiteReviewsHandleRoute
@@ -367,6 +375,7 @@ export interface FileRoutesById {
   '/_site/super-deals': typeof SiteSuperDealsRoute
   '/_site/wishlist': typeof SiteWishlistRoute
   '/api/hello': typeof ApiHelloRoute
+  '/oauth/consent': typeof OauthConsentRoute
   '/_site/': typeof SiteIndexRoute
   '/_site/_authed/admin': typeof SiteAuthedAdminRouteWithChildren
   '/_site/collections/$handle': typeof SiteCollectionsHandleRoute
@@ -412,6 +421,7 @@ export interface FileRouteTypes {
     | '/super-deals'
     | '/wishlist'
     | '/api/hello'
+    | '/oauth/consent'
     | '/admin'
     | '/collections/$handle'
     | '/product/$handle'
@@ -454,6 +464,7 @@ export interface FileRouteTypes {
     | '/super-deals'
     | '/wishlist'
     | '/api/hello'
+    | '/oauth/consent'
     | '/collections/$handle'
     | '/product/$handle'
     | '/reviews/$handle'
@@ -495,6 +506,7 @@ export interface FileRouteTypes {
     | '/_site/super-deals'
     | '/_site/wishlist'
     | '/api/hello'
+    | '/oauth/consent'
     | '/_site/'
     | '/_site/_authed/admin'
     | '/_site/collections/$handle'
@@ -534,6 +546,7 @@ export interface RootRouteChildren {
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiHelloRoute: typeof ApiHelloRoute
+  OauthConsentRoute: typeof OauthConsentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -634,6 +647,13 @@ declare module '@tanstack/react-router' {
       path: '/api/hello'
       fullPath: '/api/hello'
       preLoaderRoute: typeof ApiHelloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oauth/consent': {
+      id: '/oauth/consent'
+      path: '/oauth/consent'
+      fullPath: '/oauth/consent'
+      preLoaderRoute: typeof OauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_site/_authed/admin': {
@@ -953,6 +973,7 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiHelloRoute: ApiHelloRoute,
+  OauthConsentRoute: OauthConsentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

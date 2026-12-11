@@ -77,8 +77,10 @@ function HomePage() {
         <FeatureCards products={products} />
       </div>
 
-      <section className="mx-auto max-w-[1440px] px-4">
-        <SectionTitle>For You</SectionTitle>
+      <section className="mx-auto max-w-[1440px] px-4 pt-3 md:pt-0">
+        <div className="hidden md:block">
+          <SectionTitle>For You</SectionTitle>
+        </div>
 
         {products.length === 0 ? (
           <div className="py-16 text-center">

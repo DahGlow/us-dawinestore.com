@@ -47,11 +47,14 @@ export function Header({ wishlistCount = 0, cartCount = 0, signedIn = false }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-background">
+    <header className="sticky top-0 z-40">
       <TopBanner />
 
       {/* Desktop header */}
-      <div className="relative hidden border-b border-border md:block" onMouseLeave={() => setSearchOpen(false)}>
+      <div
+        className="relative hidden border-b border-border bg-background md:block"
+        onMouseLeave={() => setSearchOpen(false)}
+      >
         <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-8 px-4">
           <Link to="/" className="shrink-0 text-[26px] font-black leading-none tracking-[-0.03em]">
             DAWINE<span className="text-price">STORE</span>

@@ -3,7 +3,7 @@ import { Truck, RotateCcw } from "lucide-react";
 // Mobile-only promise strip under the banner.
 export function ServiceBar() {
   return (
-    <div className="mt-3 grid grid-cols-2 divide-x divide-border border-y border-border md:hidden">
+    <div className="grid grid-cols-2 divide-x divide-[#f5dadd] bg-[#fdeef0] md:hidden">
       <div className="flex items-start gap-2 px-3 py-2.5">
         <Truck className="mt-0.5 h-4 w-4 shrink-0 text-price" strokeWidth={1.7} />
         <div>

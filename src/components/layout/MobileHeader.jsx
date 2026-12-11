@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Camera, Heart, Mail, Menu, Search } from "lucide-react";
 import { CartIcon } from "./icons";
 import { useStoreUi } from "@/lib/store-ui";
 import { MOBILE_NAV_TABS } from "@/lib/nav-config";
 
-// Mobile chrome: a logo row that turns into a search bar once you scroll,
-// plus the category tab row that sits on the banner at the top and turns
-// into a plain pink strip after it.
+// Mobile chrome. At the top of the home page it floats transparently over the
+// banner artwork; after a scroll it becomes a white bar with the category strip.
+// A deeper scroll turns the logo row into a square search bar.
 export function MobileHeader({ cartCount = 0, wishlistCount = 0 }) {
   const { setMenuOpen } = useStoreUi();
-  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [deep, setDeep] = useState(false);
 
@@ -24,63 +24,68 @@ export function MobileHeader({ cartCount = 0, wishlistCount = 0 }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const overlay = pathname === "/" && !scrolled;
+
   return (
-    <header className="sticky top-0 z-40 bg-background md:hidden">
+    <header
+      className={`sticky top-0 z-40 md:hidden ${
+        overlay ? "bg-transparent text-white" : "bg-background text-foreground"
+      }`}
+    >
       <div className="flex h-12 items-center gap-2.5 px-3">
+        <button type="button" onClick={() => setMenuOpen(true)} aria-label="Menu" className="shrink-0">
+          <Menu className="h-5 w-5" strokeWidth={1.9} />
+        </button>
+
+        <Link to="/messages" aria-label="Messages" className="relative shrink-0">
+          <Mail className="h-5 w-5" strokeWidth={1.9} />
+          <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-price" />
+        </Link>
+
         {deep ? (
-          <Link
-            to="/search"
-            className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full border border-foreground/70 px-3"
-          >
-            <Search className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-            <span className="min-w-0 flex-1 truncate text-[12px] text-muted-foreground">Search products</span>
-            <button
-              type="button"
-              aria-label="Visual search"
-              onClick={(event) => {
-                event.preventDefault();
-                navigate({ to: "/visual-search" });
-              }}
+          <>
+            <div className="flex h-8 min-w-0 flex-1 items-center gap-1 rounded-md border border-foreground/25 pl-2">
+              <Link to="/visual-search" aria-label="Visual search" className="shrink-0">
+                <Camera className="h-4 w-4" strokeWidth={1.9} />
+              </Link>
+              <Link to="/search" className="min-w-0 flex-1 truncate pr-1 text-[11px] text-muted-foreground">
+                Search products
+              </Link>
+            </div>
+            <Link
+              to="/search"
+              aria-label="Search"
+              className="flex h-8 w-9 shrink-0 items-center justify-center rounded-md bg-foreground text-background"
             >
-              <Camera className="h-4 w-4" strokeWidth={1.8} />
-            </button>
-          </Link>
+              <Search className="h-4 w-4" strokeWidth={2.2} />
+            </Link>
+          </>
         ) : (
           <>
-            <button type="button" onClick={() => setMenuOpen(true)} aria-label="Menu">
-              <Menu className="h-5 w-5" strokeWidth={1.8} />
-            </button>
-            <Link to="/messages" aria-label="Messages" className="relative">
-              <Mail className="h-5 w-5" strokeWidth={1.8} />
-              <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-price" />
-            </Link>
             <Link to="/" className="mx-auto text-[17px] font-black leading-none tracking-[-0.02em]">
-              DAWINE<span className="text-price">STORE</span>
+              DAWINE<span className={overlay ? "" : "text-price"}>STORE</span>
+            </Link>
+            <Link to="/search" aria-label="Search" className="shrink-0">
+              <Search className="h-5 w-5" strokeWidth={1.9} />
             </Link>
           </>
         )}
 
-        <div className={`flex items-center gap-3 ${deep ? "" : "ml-0"}`}>
-          {deep ? null : (
-            <Link to="/search" aria-label="Search">
-              <Search className="h-5 w-5" strokeWidth={1.8} />
-            </Link>
-          )}
-          <Link to="/wishlist" aria-label="Wishlist" className="relative">
-            <Heart className="h-5 w-5" strokeWidth={1.8} />
-            {wishlistCount > 0 ? (
-              <span className="absolute -right-1.5 -top-1.5 h-2 w-2 rounded-full bg-price" />
-            ) : null}
-          </Link>
-          <Link to="/cart" aria-label="Shopping bag" className="relative">
-            <CartIcon className="h-5 w-5" strokeWidth={1.8} />
-            {cartCount > 0 ? (
-              <span className="absolute -right-2 -top-1.5 min-w-[15px] rounded-full bg-price px-1 text-center text-[9px] font-bold leading-[15px] text-white">
-                {cartCount}
-              </span>
-            ) : null}
-          </Link>
-        </div>
+        <Link to="/wishlist" aria-label="Wishlist" className="relative shrink-0">
+          <Heart className="h-5 w-5" strokeWidth={1.9} />
+          {wishlistCount > 0 ? (
+            <span className="absolute -right-1.5 -top-1.5 h-2 w-2 rounded-full bg-price" />
+          ) : null}
+        </Link>
+
+        <Link to="/cart" aria-label="Shopping bag" className="relative shrink-0">
+          <CartIcon className="h-5 w-5" strokeWidth={1.9} />
+          {cartCount > 0 ? (
+            <span className="absolute -right-2 -top-1.5 min-w-[15px] rounded-full bg-price px-1 text-center text-[9px] font-bold leading-[15px] text-white">
+              {cartCount}
+            </span>
+          ) : null}
+        </Link>
       </div>
 
       <div
@@ -96,7 +101,7 @@ export function MobileHeader({ cartCount = 0, wishlistCount = 0 }) {
             search={tab.search}
             className={`whitespace-nowrap text-[12px] ${
               index === 0
-                ? "border-b-2 border-price pb-0.5 font-bold text-foreground"
+                ? "border-b-2 border-foreground pb-0.5 font-bold text-foreground"
                 : "font-medium text-foreground/70"
             }`}
           >

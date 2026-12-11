@@ -33,6 +33,13 @@ export const HERO_SLIDES = [
   { banner: HERO_A, cards: [HERO_B, HERO_C] },
 ];
 
+// Mobile hero: full-bleed campaign artwork that the header and tab row sit on.
+export const MOBILE_HERO_SLIDES = [
+  "https://img.ltwebstatic.com/v4/j/ccc/2026/12/07/42/1796627383851b493f8b7296405651022e69d990aa_thumbnail_1575x.avif",
+  HERO_C,
+  HERO_B,
+];
+
 // Section headers that ship as artwork instead of live text.
 export const DEAL_TITLES = {
   deals:

@@ -8,13 +8,13 @@ function MiniProduct({ product }) {
   const off = discountPercent(product.price, product.compareAt);
   return (
     <Link to="/product/$handle" params={{ handle: product.handle }} className="block min-w-0">
-      <span className="block overflow-hidden rounded-md bg-muted">
-        <Image src={product.image} alt={product.title} fittingType="fill" className="aspect-[3/4] w-full object-cover" />
+      <span className="block overflow-hidden bg-muted">
+        <Image src={product.image} alt={product.title} fittingType="fill" className="aspect-square w-full object-cover" />
       </span>
-      <span className="mt-1 block truncate text-[11px] font-bold text-price">
+      <span className="mt-1 block truncate text-[12px] font-bold text-price">
         {money(product.price, product.currency)}
       </span>
-      <span className="block truncate text-[9px] text-muted-foreground">
+      <span className="block truncate text-[10px] text-muted-foreground">
         {off ? `${off}% OFF` : product.type || "DawineStore"}
       </span>
     </Link>
@@ -23,8 +23,8 @@ function MiniProduct({ product }) {
 
 function Column({ title, to, search, products, badge }) {
   return (
-    <div className="min-w-0 rounded-xl border border-border bg-card p-2">
-      <Link to={to} search={search} className="flex items-center justify-between px-0.5">
+    <div className="min-w-0">
+      <Link to={to} search={search} className="flex items-center justify-between">
         <img src={title} alt="" className="h-4 w-auto object-contain" />
         <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
       </Link>
@@ -44,12 +44,12 @@ function Column({ title, to, search, products, badge }) {
   );
 }
 
-// Mobile trends + brand zone cards, two products each.
+// Mobile trends + brand zone, two square products each.
 export function TrendsBrands({ products = [] }) {
   if (products.length < 12) return null;
 
   return (
-    <section className="grid grid-cols-2 gap-2.5 px-3 pt-3 md:hidden" aria-label="Trends and brands">
+    <section className="grid grid-cols-2 gap-3 px-3 pt-4 md:hidden" aria-label="Trends and brands">
       <Column
         title={DEAL_TITLES.trends}
         to="/shop"

@@ -24,7 +24,8 @@ export function MobileHeroBanner() {
           src={MOBILE_HERO_SLIDES[index]}
           alt="DawineStore sale"
           fittingType="fill"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          focalPointY={1}
+          className="absolute inset-0 h-full w-full object-cover object-bottom"
         />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" />
 

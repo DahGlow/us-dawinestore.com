@@ -3,13 +3,17 @@ import { Loader2, Minus, Plus, Trash2 } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { useCart } from "@/lib/cart-store";
 import { money } from "@/lib/format";
+import { MobileCartPage } from "@/components/cart/MobileCartPage";
+import { listProductsFn } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_site/cart")({
+  loader: () => listProductsFn({ data: { first: 6 } }),
   head: () => ({ meta: [{ title: "My bag — DawineStore" }] }),
   component: CartPage,
 });
 
 function CartPage() {
+  const { products } = Route.useLoaderData();
   const { lines, count, subtotal, busy, updateQuantity, remove, checkout, loading } = useCart();
 
   const handleCheckout = () => {
@@ -21,7 +25,9 @@ function CartPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-6">
+    <>
+      <MobileCartPage products={products} />
+      <div className="mx-auto hidden max-w-[1200px] px-4 py-6 md:block">
       <h1 className="text-[22px] font-black tracking-[-0.02em]">My bag ({count})</h1>
       <p className="mt-1 text-[11px] text-muted-foreground">
         {subtotal && Number(subtotal.amount) >= 75
@@ -105,6 +111,7 @@ function CartPage() {
           </aside>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

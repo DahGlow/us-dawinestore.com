@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { MobileMenu } from "@/components/layout/MobileMenu";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { LoginModal } from "@/components/auth/LoginModal";
 import { LocaleModal } from "@/components/layout/LocaleModal";
@@ -37,6 +38,7 @@ function StoreChrome({ children }) {
       </main>
       <Footer />
       <MobileTabBar cartCount={cartCount} />
+      <MobileMenu />
       <CartDrawer />
       <LoginModal />
       {localeOpen ? <LocaleModal open onOpenChange={setLocaleOpen} /> : null}

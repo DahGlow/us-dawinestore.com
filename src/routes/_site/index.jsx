@@ -3,6 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ChevronDown, Loader2 } from "lucide-react";
 import { HeroBanner } from "@/components/home/HeroBanner";
+import { MobileHeroBanner } from "@/components/home/MobileHeroBanner";
+import { TrendsBrands } from "@/components/home/TrendsBrands";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { FeatureCards } from "@/components/home/FeatureCards";
 import { ServiceBar } from "@/components/home/ServiceBar";
@@ -63,11 +65,17 @@ function HomePage() {
 
   return (
     <div>
-      <HeroBanner products={products} />
+      <MobileHeroBanner />
+      <div className="hidden md:block">
+        <HeroBanner products={products} />
+      </div>
       <ServiceBar />
       <CategoryStrip products={products} />
       <SuperDeals products={products} />
-      <FeatureCards products={products} />
+      <TrendsBrands products={products} />
+      <div className="hidden md:block">
+        <FeatureCards products={products} />
+      </div>
 
       <section className="mx-auto max-w-[1440px] px-4">
         <SectionTitle>For You</SectionTitle>

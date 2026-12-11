@@ -20,8 +20,12 @@ import { Route as SiteSplatRouteImport } from './routes/_site/$'
 import { Route as SiteAuthedRouteImport } from './routes/_site/_authed'
 import { Route as SiteBrandsRouteImport } from './routes/_site/brands'
 import { Route as SiteCartRouteImport } from './routes/_site/cart'
+import { Route as SiteCategoriesRouteImport } from './routes/_site/categories'
+import { Route as SiteMessagesRouteImport } from './routes/_site/messages'
+import { Route as SiteSearchRouteImport } from './routes/_site/search'
 import { Route as SiteShopRouteImport } from './routes/_site/shop'
 import { Route as SiteSuperDealsRouteImport } from './routes/_site/super-deals'
+import { Route as SiteVisualSearchRouteImport } from './routes/_site/visual-search'
 import { Route as SiteWishlistRouteImport } from './routes/_site/wishlist'
 import { Route as ApiHelloRouteImport } from './routes/api/hello'
 import { Route as OauthConsentRouteImport } from './routes/oauth/consent'
@@ -107,6 +111,21 @@ const SiteCartRoute = SiteCartRouteImport.update({
   path: '/cart',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteCategoriesRoute = SiteCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteMessagesRoute = SiteMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSearchRoute = SiteSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteShopRoute = SiteShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -115,6 +134,11 @@ const SiteShopRoute = SiteShopRouteImport.update({
 const SiteSuperDealsRoute = SiteSuperDealsRouteImport.update({
   id: '/super-deals',
   path: '/super-deals',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteVisualSearchRoute = SiteVisualSearchRouteImport.update({
+  id: '/visual-search',
+  path: '/visual-search',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteWishlistRoute = SiteWishlistRouteImport.update({
@@ -292,8 +316,12 @@ export interface FileRoutesByFullPath {
   '/$': typeof SiteSplatRoute
   '/brands': typeof SiteBrandsRoute
   '/cart': typeof SiteCartRoute
+  '/categories': typeof SiteCategoriesRoute
+  '/messages': typeof SiteMessagesRoute
+  '/search': typeof SiteSearchRoute
   '/shop': typeof SiteShopRoute
   '/super-deals': typeof SiteSuperDealsRoute
+  '/visual-search': typeof SiteVisualSearchRoute
   '/wishlist': typeof SiteWishlistRoute
   '/api/hello': typeof ApiHelloRoute
   '/oauth/consent': typeof OauthConsentRoute
@@ -336,8 +364,12 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/brands': typeof SiteBrandsRoute
   '/cart': typeof SiteCartRoute
+  '/categories': typeof SiteCategoriesRoute
+  '/messages': typeof SiteMessagesRoute
+  '/search': typeof SiteSearchRoute
   '/shop': typeof SiteShopRoute
   '/super-deals': typeof SiteSuperDealsRoute
+  '/visual-search': typeof SiteVisualSearchRoute
   '/wishlist': typeof SiteWishlistRoute
   '/api/hello': typeof ApiHelloRoute
   '/oauth/consent': typeof OauthConsentRoute
@@ -380,8 +412,12 @@ export interface FileRoutesById {
   '/_site/_authed': typeof SiteAuthedRouteWithChildren
   '/_site/brands': typeof SiteBrandsRoute
   '/_site/cart': typeof SiteCartRoute
+  '/_site/categories': typeof SiteCategoriesRoute
+  '/_site/messages': typeof SiteMessagesRoute
+  '/_site/search': typeof SiteSearchRoute
   '/_site/shop': typeof SiteShopRoute
   '/_site/super-deals': typeof SiteSuperDealsRoute
+  '/_site/visual-search': typeof SiteVisualSearchRoute
   '/_site/wishlist': typeof SiteWishlistRoute
   '/api/hello': typeof ApiHelloRoute
   '/oauth/consent': typeof OauthConsentRoute
@@ -427,8 +463,12 @@ export interface FileRouteTypes {
     | '/$'
     | '/brands'
     | '/cart'
+    | '/categories'
+    | '/messages'
+    | '/search'
     | '/shop'
     | '/super-deals'
+    | '/visual-search'
     | '/wishlist'
     | '/api/hello'
     | '/oauth/consent'
@@ -471,8 +511,12 @@ export interface FileRouteTypes {
     | '/'
     | '/brands'
     | '/cart'
+    | '/categories'
+    | '/messages'
+    | '/search'
     | '/shop'
     | '/super-deals'
+    | '/visual-search'
     | '/wishlist'
     | '/api/hello'
     | '/oauth/consent'
@@ -514,8 +558,12 @@ export interface FileRouteTypes {
     | '/_site/_authed'
     | '/_site/brands'
     | '/_site/cart'
+    | '/_site/categories'
+    | '/_site/messages'
+    | '/_site/search'
     | '/_site/shop'
     | '/_site/super-deals'
+    | '/_site/visual-search'
     | '/_site/wishlist'
     | '/api/hello'
     | '/oauth/consent'
@@ -640,6 +688,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteCartRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/categories': {
+      id: '/_site/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof SiteCategoriesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/messages': {
+      id: '/_site/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof SiteMessagesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/search': {
+      id: '/_site/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SiteSearchRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/shop': {
       id: '/_site/shop'
       path: '/shop'
@@ -652,6 +721,13 @@ declare module '@tanstack/react-router' {
       path: '/super-deals'
       fullPath: '/super-deals'
       preLoaderRoute: typeof SiteSuperDealsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/visual-search': {
+      id: '/_site/visual-search'
+      path: '/visual-search'
+      fullPath: '/visual-search'
+      preLoaderRoute: typeof SiteVisualSearchRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/wishlist': {
@@ -955,8 +1031,12 @@ interface SiteRouteChildren {
   SiteAuthedRoute: typeof SiteAuthedRouteWithChildren
   SiteBrandsRoute: typeof SiteBrandsRoute
   SiteCartRoute: typeof SiteCartRoute
+  SiteCategoriesRoute: typeof SiteCategoriesRoute
+  SiteMessagesRoute: typeof SiteMessagesRoute
+  SiteSearchRoute: typeof SiteSearchRoute
   SiteShopRoute: typeof SiteShopRoute
   SiteSuperDealsRoute: typeof SiteSuperDealsRoute
+  SiteVisualSearchRoute: typeof SiteVisualSearchRoute
   SiteWishlistRoute: typeof SiteWishlistRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteCollectionsHandleRoute: typeof SiteCollectionsHandleRoute
@@ -972,8 +1052,12 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteAuthedRoute: SiteAuthedRouteWithChildren,
   SiteBrandsRoute: SiteBrandsRoute,
   SiteCartRoute: SiteCartRoute,
+  SiteCategoriesRoute: SiteCategoriesRoute,
+  SiteMessagesRoute: SiteMessagesRoute,
+  SiteSearchRoute: SiteSearchRoute,
   SiteShopRoute: SiteShopRoute,
   SiteSuperDealsRoute: SiteSuperDealsRoute,
+  SiteVisualSearchRoute: SiteVisualSearchRoute,
   SiteWishlistRoute: SiteWishlistRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteCollectionsHandleRoute: SiteCollectionsHandleRoute,

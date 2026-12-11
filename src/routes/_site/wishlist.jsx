@@ -3,6 +3,7 @@ import { Heart } from "lucide-react";
 import { ProductCard } from "@/components/product/ProductCard";
 import { useWishlist } from "@/lib/wishlist-store";
 import { useCart } from "@/lib/cart-store";
+import { MobileWishlist } from "@/components/wishlist/MobileWishlist";
 
 export const Route = createFileRoute("/_site/wishlist")({
   head: () => ({ meta: [{ title: "My wishlist — DawineStore" }] }),
@@ -14,7 +15,9 @@ function WishlistPage() {
   const { add } = useCart();
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6">
+    <>
+      <MobileWishlist />
+      <div className="mx-auto hidden max-w-[1440px] px-4 py-6 md:block">
       <h1 className="text-[22px] font-black tracking-[-0.02em]">My wishlist</h1>
       <p className="mt-1 text-[11px] text-muted-foreground">{items.length} saved {items.length === 1 ? "item" : "items"}</p>
 
@@ -39,6 +42,7 @@ function WishlistPage() {
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

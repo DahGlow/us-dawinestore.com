@@ -152,12 +152,12 @@ export function HeroBanner({ products = [] }) {
       </div>
 
       {/* Mobile campaign rail */}
-      <div className="mt-2 grid grid-cols-3 gap-2 lg:hidden">
+      <div className="mt-2 hidden">
         <CampaignTile image={BANNER_IMAGES.hotSellers} alt="Hot Sellers" collection="Hotsellers" className="h-[86px]" />
         <CampaignTile image={BANNER_IMAGES.newArrivals} alt="New Arrivals" collection="New Arrivals" className="h-[86px]" />
         <CampaignTile image={BANNER_IMAGES.holiday} alt="Holiday Shop" collection="Sale" className="h-[86px]" />
       </div>
-      <div className="mt-2 grid grid-cols-3 gap-2 lg:hidden">
+      <div className="mt-2 hidden">
         {[
           { image: BANNER_IMAGES.romwe, logo: BRAND_LOGOS.romwe, label: "Romwe", collection: "Graphic" },
           { image: BANNER_IMAGES.emeryRose, logo: BRAND_LOGOS.emery, label: "Emery Rose", collection: "Rhinestone" },

@@ -37,6 +37,45 @@ export const listProductsFn = createServerFn({ method: "GET" })
     return listProducts(data);
   });
 
+// Visual search: read the uploaded photo with the vision model, then match the
+// catalog on the keywords it returns.
+export const visualSearchFn = createServerFn({ method: "POST" })
+  .validator(z.object({ fileUrl: z.string().url().max(2000) }))
+  .handler(async ({ data, context }) => {
+    if (!/^https:\/\/(media\.base44\.com|static\.wixstatic\.com)\//.test(data.fileUrl)) {
+      throw Object.assign(new Error("Upload the photo again."), { status: 400 });
+    }
+
+    let vision = null;
+    try {
+      vision = await context.getBase44().asServiceRole.integrations.Core.InvokeLLM({
+        prompt:
+          "You are a fashion catalogue matching engine. Look at the photo and describe the garment so a shop search can find similar items. Return a short search phrase of 2 to 5 words using the product type, fabric and style (for example 'rhinestone graphic hoodie' or 'brown satin midi dress'). Do not include colors that are not clearly visible. Also return the broad category and the dominant colors.",
+        file_urls: [data.fileUrl],
+        response_json_schema: {
+          type: "object",
+          properties: {
+            keywords: { type: "string" },
+            category: { type: "string" },
+            colors: { type: "array", items: { type: "string" } },
+          },
+          required: ["keywords"],
+        },
+      });
+    } catch {
+      vision = null;
+    }
+
+    const keywords = String(vision?.keywords || "").trim().slice(0, 80);
+    const page = await listProducts({ first: 24, query: keywords || null });
+
+    return {
+      keywords: keywords || "similar styles",
+      category: vision?.category || "",
+      products: page.products,
+    };
+  });
+
 export const getProductFn = createServerFn({ method: "GET" })
   .validator(z.object({ handle: z.string().min(1).max(200) }))
   .handler(({ data }) => getProduct(data.handle));

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Search, User, Heart, Globe, Menu, X, Mail } from "lucide-react";
+import { Search, User, Heart, Globe } from "lucide-react";
+import { MobileHeader } from "./MobileHeader";
 import { TopBanner } from "./TopBanner";
 import { MegaMenu } from "./MegaMenu";
 import { SearchPanel } from "./SearchPanel";
@@ -36,10 +37,9 @@ function SearchField({ value, onChange, onSubmit, onFocus, className = "" }) {
 export function Header({ wishlistCount = 0, cartCount = 0, signedIn = false }) {
   const [openMega, setOpenMega] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileSearch, setMobileSearch] = useState(false);
   const [term, setTerm] = useState("");
   const navigate = useNavigate();
-  const { openCart, openLogin, menuOpen, setMenuOpen, openLocale } = useStoreUi();
+  const { openCart, openLogin, openLocale } = useStoreUi();
 
   const submitSearch = () => {
     setSearchOpen(false);
@@ -147,55 +147,7 @@ export function Header({ wishlistCount = 0, cartCount = 0, signedIn = false }) {
         {openMega ? <MegaMenu item={NAV.find((item) => item.label === openMega)} /> : null}
       </div>
 
-      {/* Mobile header */}
-      <div className="border-b border-border md:hidden">
-        <div className="flex h-12 items-center gap-2.5 px-3">
-          <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-          <Link to="/account/notifications" aria-label="Messages" className="relative">
-            <Mail className="h-5 w-5" strokeWidth={1.7} />
-            <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-price" />
-          </Link>
-          <Link to="/" className="mx-auto text-[17px] font-black leading-none tracking-[-0.02em]">
-            DAWINE<span className="text-price">STORE</span>
-          </Link>
-          <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setMobileSearch((current) => !current)} aria-label="Search">
-              <Search className="h-5 w-5" strokeWidth={1.7} />
-            </button>
-            <Link to="/wishlist" aria-label="Wishlist" className="relative">
-              <Heart className="h-5 w-5" strokeWidth={1.7} />
-              {wishlistCount > 0 ? <span className="absolute -right-1.5 -top-1.5 h-2 w-2 rounded-full bg-price" /> : null}
-            </Link>
-            <button type="button" onClick={openCart} aria-label="Shopping bag" className="relative">
-              <CartIcon className="h-5 w-5" strokeWidth={1.7} />
-              {cartCount > 0 ? (
-                <span className="absolute -right-2 -top-1.5 min-w-[15px] rounded-full bg-price px-1 text-center text-[9px] font-bold leading-[15px] text-white">
-                  {cartCount}
-                </span>
-              ) : null}
-            </button>
-          </div>
-        </div>
-        {mobileSearch ? (
-          <div className="px-3 pb-2.5">
-            <SearchField value={term} onChange={setTerm} onSubmit={submitSearch} />
-          </div>
-        ) : null}
-        <div className="flex gap-4 overflow-x-auto border-t border-border px-3 py-2 no-scrollbar">
-          {NAV.slice(0, 8).map((item) => (
-            <Link
-              key={item.label}
-              to="/shop"
-              search={item.search}
-              className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.06em]"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </div>
+      <MobileHeader cartCount={cartCount} wishlistCount={wishlistCount} />
     </header>
   );
 }

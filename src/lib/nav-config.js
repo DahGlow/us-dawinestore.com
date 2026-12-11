@@ -183,6 +183,31 @@ export const MOBILE_CATEGORY_ROWS = [
   ],
 ];
 
+// Mobile home: the tab row that sits on top of the banner (photo 1).
+export const MOBILE_NAV_TABS = [
+  { label: "All", search: {} },
+  { label: "Women", search: { q: "women" } },
+  { label: "Curve", search: { q: "curve" } },
+  { label: "Kids", search: { q: "kids" } },
+  { label: "Men", search: { q: "men" } },
+  { label: "Home & Living", search: { q: "home" } },
+  { label: "Beauty & Health", search: { q: "beauty" } },
+];
+
+// Mobile hamburger menu rows (photo 4).
+export const MOBILE_MENU = [
+  "New In",
+  "Sale",
+  "Women",
+  "Kids",
+  "Curve",
+  "Men",
+  "Shoes",
+  "Underwear & Sleepwear",
+  "Home & Living",
+  "Jewelry & Accessories",
+];
+
 const help = (label) => ({ label, to: "/account/help" });
 const shop = (label, search) => ({ label, to: "/shop", search });
 

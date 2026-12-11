@@ -6,15 +6,21 @@
       "type": "string",
       "description": "Email address that signed up for store updates."
     },
+    "phone": {
+      "type": "string",
+      "description": "WhatsApp / SMS number captured by the footer signup."
+    },
+    "country_code": {
+      "type": "string",
+      "description": "Dialling code selected with the phone number, e.g. +1."
+    },
     "source": {
       "type": "string",
       "description": "Where the signup happened.",
       "default": "footer"
     }
   },
-  "required": [
-    "email"
-  ],
+  "required": [],
   "rls": {
     "create": true,
     "read": {

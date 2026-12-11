@@ -164,3 +164,89 @@ export const CATEGORY_STRIP = [
   { label: "Varsity", search: { q: "varsity" } },
   { label: "Sale", search: { sale: "1" } },
 ];
+
+// Mobile home: two rows of five circular shortcuts.
+export const MOBILE_CATEGORY_ROWS = [
+  [
+    { label: "Women", search: { q: "women" } },
+    { label: "Curve", search: { q: "curve" } },
+    { label: "Kids", search: { q: "kids" } },
+    { label: "Men", search: { q: "men" } },
+    { label: "Fall & Winter", search: { q: "winter" } },
+  ],
+  [
+    { label: "Shoes", search: { type: "Shoes" } },
+    { label: "Home & Living", search: { q: "home" } },
+    { label: "Beauty & Health", search: { q: "beauty" } },
+    { label: "Underwear & Sleepwear", search: { q: "sleepwear" } },
+    { label: "Sports & Outdoor", search: { q: "sports" } },
+  ],
+];
+
+const help = (label) => ({ label, to: "/account/help" });
+const shop = (label, search) => ({ label, to: "/shop", search });
+
+export const FOOTER_COLUMNS = [
+  {
+    title: "Company Info",
+    links: [
+      shop("About DawineStore", {}),
+      help("Sustainability"),
+      shop("Fashion Blogger", { sort: "new" }),
+      help("Supply Chain"),
+      help("Careers"),
+      shop("Student Discount", { max: "50" }),
+      help("DawineStore 101"),
+      shop("Fashion Blog", { sort: "best" }),
+    ],
+  },
+  {
+    title: "Help & Support",
+    links: [
+      help("Shipping Info"),
+      help("Returns"),
+      help("Refunds"),
+      help("How to Order"),
+      help("How to Track"),
+      help("Size Guide"),
+      shop("DawineStore VIP", { sort: "best" }),
+      shop("Sell on DawineStore", {}),
+    ],
+  },
+  {
+    title: "Customer Care",
+    links: [
+      { label: "Contact Us", to: "/support" },
+      help("Payment & Tax"),
+      shop("Bonus Point", { sale: "1" }),
+      help("Product Recalls"),
+      shop("Coupon", { sale: "1" }),
+      { label: "DawineStore Gift Card", to: "/account/gift-cards" },
+      { label: "FAQ", to: "/support/faq" },
+    ],
+  },
+];
+
+export const FOOTER_SOCIALS = [
+  { label: "Facebook", href: "https://facebook.com", src: "https://img.ltwebstatic.com/images3_pi/2019/10/16/157121065670822a0559edc9a20136a111a4718145.avif" },
+  { label: "Instagram", href: "https://instagram.com", src: "https://img.ltwebstatic.com/images3_pi/2019/10/16/15712106679a688cf6cea076cff889b0a6b7889997.avif" },
+  { label: "TikTok", href: "https://tiktok.com", src: "https://img.ltwebstatic.com/images3_acp/2020/05/04/1588585759e6889d28cb297b9061e8fb45ff68f7bc.avif" },
+  { label: "YouTube", href: "https://youtube.com", src: "https://img.ltwebstatic.com/images3_pi/2019/10/16/15712107177cd4e76a51fca4069c47f29cdbed4392.avif" },
+  { label: "Pinterest", href: "https://pinterest.com", src: "https://img.ltwebstatic.com/images3_pi/2019/10/16/15712107291aea047ed98d7d3629a1f66f7ab177fd.avif" },
+];
+
+export const PAYMENT_METHODS = [
+  { label: "Visa", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/27/15/17642329914c4e2c0eb371adb45fec92af6441ad4f.avif" },
+  { label: "Mastercard", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/27/af/1764232973ab8613e8b5510477f3366c87fb946408.avif" },
+  { label: "JCB", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/27/b8/176423295559068eef4c82020caae7f95716de1b2b.avif" },
+  { label: "American Express", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/27/a9/17642328523d60e89a459c8da1a41ff4ba354c369c.avif" },
+  { label: "PayPal", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/11/03/17628501677360e37c413301fd4ce0f8ccffa390fe.avif" },
+  { label: "Afterpay", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/14/3f/1763102319e71d2861787bbeeed3b27e0996f8d81f.avif" },
+  { label: "Apple Pay", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/13/71/1763042204ab3ff278b8cadc2df1accd0d1d8d0cf2.avif" },
+  { label: "Google Pay", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/14/80/17630991206e3e17a45dcc1abe8997ddc292a67a71.avif" },
+  { label: "Venmo", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/13/8b/1763042528876d68f10d486ee563e00e1774498661.avif" },
+  { label: "Cash App", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/18/fd/17634731028b4f97ba9450b63a2e418fd5308301e8.avif" },
+  { label: "Affirm", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/13/a9/1763042125a7c9cf5aa6218b735e51d309265bf4f4.avif" },
+  { label: "Zip", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/13/5f/1763042560af7b77f923c7f991d6cce98df8213579.avif" },
+  { label: "Discover", src: "https://img.ltwebstatic.com/v4/p/pfms/2025/11/27/be/17642329026cbfc83ff515cc191eeeea26be4f41b6.avif" },
+];

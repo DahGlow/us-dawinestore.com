@@ -82,15 +82,40 @@ export const pushProjectToGithubFn = createServerFn({ method: "POST" })
   });
 
 export const subscribeFn = createServerFn({ method: "POST" })
-  .validator(z.object({ email: z.string().email().max(160) }))
+  .validator(
+    z.object({
+      email: z.string().email().max(160).optional(),
+      phone: z.string().min(4).max(24).optional(),
+      country_code: z.string().max(8).optional(),
+    }),
+  )
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44().asServiceRole;
-    const existing = await base44.entities.Subscriber.filter({ email: data.email.toLowerCase() }, { limit: 1 });
-    const records = existing?.items ?? existing ?? [];
-    if (records.length === 0) {
-      await base44.entities.Subscriber.create({ email: data.email.toLowerCase(), source: "footer" });
+
+    if (data.email) {
+      const email = data.email.toLowerCase();
+      const existing = await base44.entities.Subscriber.filter({ email }, { limit: 1 });
+      const records = existing?.items ?? existing ?? [];
+      if (records.length === 0) await base44.entities.Subscriber.create({ email, source: "footer" });
+      return { ok: true };
     }
-    return { ok: true };
+
+    if (data.phone) {
+      const phone = data.phone.replace(/\D/g, "");
+      if (phone.length < 6) throw Object.assign(new Error("Enter a valid phone number."), { status: 400 });
+      const existing = await base44.entities.Subscriber.filter({ phone }, { limit: 1 });
+      const records = existing?.items ?? existing ?? [];
+      if (records.length === 0) {
+        await base44.entities.Subscriber.create({
+          phone,
+          country_code: data.country_code || "",
+          source: "footer_whatsapp",
+        });
+      }
+      return { ok: true };
+    }
+
+    throw Object.assign(new Error("An email address or phone number is required."), { status: 400 });
   });
 
 // ---- Admin dashboard (store owner only) ----

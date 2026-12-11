@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { money, discountPercent } from "@/lib/format";
 import { SUPER_DEALS_SEARCH } from "@/lib/catalog-config";
+import { DEAL_TITLES } from "@/lib/nav-config";
 
 const CARDS = [
   { key: "deals", title: "Super Deals", to: "/super-deals", search: SUPER_DEALS_SEARCH },
@@ -55,7 +56,7 @@ export function FeatureCards({ products = [] }) {
         {CARDS.map((card, index) => (
           <div key={card.key} className="overflow-hidden rounded-2xl border border-border bg-card p-3 transition-shadow duration-300 hover:shadow-[0_10px_30px_-18px_rgba(0,0,0,0.35)]">
             <Link to={card.to} search={card.search} className="group flex items-center justify-between">
-              <span className="text-[15px] font-bold tracking-[-0.01em]">{card.title}</span>
+              <img src={DEAL_TITLES[card.key]} alt={card.title} className="h-6 w-auto object-contain" />
               <ChevronRight className="h-4 w-4 text-foreground/70 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <div className="mt-3 grid grid-cols-2 gap-2.5">

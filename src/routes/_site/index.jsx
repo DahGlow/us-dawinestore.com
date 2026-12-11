@@ -5,6 +5,8 @@ import { ChevronDown, Loader2 } from "lucide-react";
 import { HeroBanner } from "@/components/home/HeroBanner";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { FeatureCards } from "@/components/home/FeatureCards";
+import { ServiceBar } from "@/components/home/ServiceBar";
+import { SuperDeals } from "@/components/home/SuperDeals";
 import { ProductCard } from "@/components/product/ProductCard";
 import { listProductsFn } from "@/lib/server-fns";
 import { useCart } from "@/lib/cart-store";
@@ -62,7 +64,9 @@ function HomePage() {
   return (
     <div>
       <HeroBanner products={products} />
+      <ServiceBar />
       <CategoryStrip products={products} />
+      <SuperDeals products={products} />
       <FeatureCards products={products} />
 
       <section className="mx-auto max-w-[1440px] px-4">

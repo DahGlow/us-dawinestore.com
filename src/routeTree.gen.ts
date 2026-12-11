@@ -16,6 +16,7 @@ import { Route as MfaRouteImport } from './routes/mfa'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
+import { Route as SiteSplatRouteImport } from './routes/_site/$'
 import { Route as SiteAuthedRouteImport } from './routes/_site/_authed'
 import { Route as SiteBrandsRouteImport } from './routes/_site/brands'
 import { Route as SiteCartRouteImport } from './routes/_site/cart'
@@ -85,6 +86,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSplatRoute = SiteSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteAuthedRoute = SiteAuthedRouteImport.update({
@@ -283,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/mfa': typeof MfaRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/$': typeof SiteSplatRoute
   '/brands': typeof SiteBrandsRoute
   '/cart': typeof SiteCartRoute
   '/shop': typeof SiteShopRoute
@@ -325,6 +332,7 @@ export interface FileRoutesByTo {
   '/mfa': typeof MfaRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/$': typeof SiteSplatRoute
   '/': typeof SiteIndexRoute
   '/brands': typeof SiteBrandsRoute
   '/cart': typeof SiteCartRoute
@@ -368,6 +376,7 @@ export interface FileRoutesById {
   '/mfa': typeof MfaRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_site/$': typeof SiteSplatRoute
   '/_site/_authed': typeof SiteAuthedRouteWithChildren
   '/_site/brands': typeof SiteBrandsRoute
   '/_site/cart': typeof SiteCartRoute
@@ -415,6 +424,7 @@ export interface FileRouteTypes {
     | '/mfa'
     | '/register'
     | '/reset-password'
+    | '/$'
     | '/brands'
     | '/cart'
     | '/shop'
@@ -457,6 +467,7 @@ export interface FileRouteTypes {
     | '/mfa'
     | '/register'
     | '/reset-password'
+    | '/$'
     | '/'
     | '/brands'
     | '/cart'
@@ -499,6 +510,7 @@ export interface FileRouteTypes {
     | '/mfa'
     | '/register'
     | '/reset-password'
+    | '/_site/$'
     | '/_site/_authed'
     | '/_site/brands'
     | '/_site/cart'
@@ -598,6 +610,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/$': {
+      id: '/_site/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SiteSplatRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/_authed': {
@@ -932,6 +951,7 @@ const SiteAuthedRouteWithChildren = SiteAuthedRoute._addFileChildren(
 )
 
 interface SiteRouteChildren {
+  SiteSplatRoute: typeof SiteSplatRoute
   SiteAuthedRoute: typeof SiteAuthedRouteWithChildren
   SiteBrandsRoute: typeof SiteBrandsRoute
   SiteCartRoute: typeof SiteCartRoute
@@ -948,6 +968,7 @@ interface SiteRouteChildren {
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
+  SiteSplatRoute: SiteSplatRoute,
   SiteAuthedRoute: SiteAuthedRouteWithChildren,
   SiteBrandsRoute: SiteBrandsRoute,
   SiteCartRoute: SiteCartRoute,

@@ -77,11 +77,6 @@ export function Header({ wishlistCount = 0, cartCount = 0, signedIn = false }) {
                 <Globe className="h-[18px] w-[18px]" />
                 US
               </button>
-              <div className="invisible absolute right-0 top-full z-50 w-52 rounded-[2px] border border-border bg-card p-3 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">Shipping to</p>
-                <p className="mt-1 text-[13px] font-semibold">United States</p>
-                <p className="mt-2 text-[11px] text-muted-foreground">Prices in USD · Free shipping over $75</p>
-              </div>
             </div>
 
             <div className="group/account relative">

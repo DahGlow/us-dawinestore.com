@@ -3,20 +3,17 @@ import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { BANNER_IMAGES, BRAND_LOGOS, HERO_SLIDES } from "@/lib/nav-config";
+import { collectionFor, collectionLink } from "@/lib/collection-urls";
 import { money } from "@/lib/format";
 
 // Left rail tiles: the label sits centered on the left edge over a blurred
 // black band so the artwork stays readable.
-function CampaignTile({ image, label, search, className = "" }) {
+function CampaignTile({ image, alt, collection, className = "" }) {
   return (
-    <Link
-      to="/shop"
-      search={search}
-      className={`group relative block overflow-hidden border border-border bg-muted ${className}`}
-    >
+    <Link {...collectionLink(collectionFor(collection))} className={`group relative block overflow-hidden border border-border bg-muted ${className}`}>
       <Image
         src={image}
-        alt={label}
+        alt={alt}
         fittingType="fill"
         focalPointY={1}
         className="h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-[1.04]"
@@ -25,13 +22,9 @@ function CampaignTile({ image, label, search, className = "" }) {
   );
 }
 
-function BrandTile({ image, logo, label, search }) {
+function BrandTile({ image, logo, label, collection }) {
   return (
-    <Link
-      to="/shop"
-      search={search}
-      className="group relative block flex-1 overflow-hidden border border-border bg-muted"
-    >
+    <Link {...collectionLink(collectionFor(collection))} className="group relative block flex-1 overflow-hidden border border-border bg-muted">
       <Image
         src={image}
         alt={label}
@@ -98,9 +91,9 @@ export function HeroBanner({ products = [] }) {
     <section className="mx-auto max-w-[1440px] px-4 pt-3" aria-label="Featured campaigns">
       <div className="grid gap-2 lg:grid-cols-[1fr_2.7fr_1fr]">
         <div className="hidden flex-col gap-2 lg:flex lg:h-[340px]">
-          <CampaignTile image={BANNER_IMAGES.hotSellers} label="Hot Sellers" search={{ sort: "best" }} className="flex-1" />
-          <CampaignTile image={BANNER_IMAGES.newArrivals} label="New Arrivals" search={{ sort: "new" }} className="flex-1" />
-          <CampaignTile image={BANNER_IMAGES.holiday} label="Holiday Shop" search={{ sale: "1" }} className="flex-1" />
+          <CampaignTile image={BANNER_IMAGES.hotSellers} alt="Hot Sellers" collection="Hotsellers" className="flex-1" />
+          <CampaignTile image={BANNER_IMAGES.newArrivals} alt="New Arrivals" collection="New Arrivals" className="flex-1" />
+          <CampaignTile image={BANNER_IMAGES.holiday} alt="Holiday Shop" collection="Sale" className="flex-1" />
         </div>
 
         <div className="relative h-[200px] overflow-hidden border border-border bg-muted sm:h-[280px] lg:h-[340px]">
@@ -152,28 +145,27 @@ export function HeroBanner({ products = [] }) {
         </div>
 
         <div className="hidden flex-col gap-2 lg:flex lg:h-[340px]">
-          <BrandTile image={BANNER_IMAGES.romwe} logo={BRAND_LOGOS.romwe} label="Romwe" search={{ q: "graphic" }} />
-          <BrandTile image={BANNER_IMAGES.emeryRose} logo={BRAND_LOGOS.emery} label="Emery Rose" search={{ q: "rhinestone" }} />
-          <BrandTile image={BANNER_IMAGES.romweBottom} logo={BRAND_LOGOS.motf} label="Motf" search={{ type: "Jackets" }} />
+          <BrandTile image={BANNER_IMAGES.romwe} logo={BRAND_LOGOS.romwe} label="Romwe" collection="Graphic" />
+          <BrandTile image={BANNER_IMAGES.emeryRose} logo={BRAND_LOGOS.emery} label="Emery Rose" collection="Rhinestone" />
+          <BrandTile image={BANNER_IMAGES.romweBottom} logo={BRAND_LOGOS.motf} label="Motf" collection="Jackets" />
         </div>
       </div>
 
       {/* Mobile campaign rail */}
       <div className="mt-2 grid grid-cols-3 gap-2 lg:hidden">
-        <CampaignTile image={BANNER_IMAGES.hotSellers} label="Hot Sellers" search={{ sort: "best" }} className="h-[86px]" />
-        <CampaignTile image={BANNER_IMAGES.newArrivals} label="New Arrivals" search={{ sort: "new" }} className="h-[86px]" />
-        <CampaignTile image={BANNER_IMAGES.holiday} label="Holiday Shop" search={{ sale: "1" }} className="h-[86px]" />
+        <CampaignTile image={BANNER_IMAGES.hotSellers} alt="Hot Sellers" collection="Hotsellers" className="h-[86px]" />
+        <CampaignTile image={BANNER_IMAGES.newArrivals} alt="New Arrivals" collection="New Arrivals" className="h-[86px]" />
+        <CampaignTile image={BANNER_IMAGES.holiday} alt="Holiday Shop" collection="Sale" className="h-[86px]" />
       </div>
       <div className="mt-2 grid grid-cols-3 gap-2 lg:hidden">
         {[
-          { image: BANNER_IMAGES.romwe, logo: BRAND_LOGOS.romwe, label: "Romwe", search: { q: "graphic" } },
-          { image: BANNER_IMAGES.emeryRose, logo: BRAND_LOGOS.emery, label: "Emery Rose", search: { q: "rhinestone" } },
-          { image: BANNER_IMAGES.romweBottom, logo: BRAND_LOGOS.motf, label: "Motf", search: { type: "Jackets" } },
+          { image: BANNER_IMAGES.romwe, logo: BRAND_LOGOS.romwe, label: "Romwe", collection: "Graphic" },
+          { image: BANNER_IMAGES.emeryRose, logo: BRAND_LOGOS.emery, label: "Emery Rose", collection: "Rhinestone" },
+          { image: BANNER_IMAGES.romweBottom, logo: BRAND_LOGOS.motf, label: "Motf", collection: "Jackets" },
         ].map((brand) => (
           <Link
             key={brand.label}
-            to="/shop"
-            search={brand.search}
+            {...collectionLink(collectionFor(brand.collection))}
             className="relative block h-[64px] overflow-hidden border border-border bg-muted"
           >
             <Image src={brand.image} alt={brand.label} fittingType="fill" className="h-full w-full object-cover object-bottom" />
